@@ -27,6 +27,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.home.TrangChuActivity;
 import com.example.numberfindinggame.adapter.ThemBanBeAdapter;
+import com.example.numberfindinggame.constant.ActivityType;
 import com.example.numberfindinggame.dialog.ConfirmDialogMenu;
 import com.example.numberfindinggame.helper.GlitchView;
 import com.example.numberfindinggame.helper.HieuUngGlitchLayout;
@@ -34,6 +35,7 @@ import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.helper.ListViewHelper;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.helper.NetworkHelper;
+import com.example.numberfindinggame.manager.MenuManager;
 import com.example.numberfindinggame.manager.MusicManager;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.model.BackgroundItem;
@@ -48,16 +50,11 @@ import com.example.numberfindinggame.utils.LoadingDialog;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
+
 public class ThemBanBeActivity extends AppCompatActivity {
 
     private NguoiDungRepository nguoiDungRepository = new NguoiDungRepository();
-    private TextView txtMenu, txtTrangChu, txtThoat, txtMoRongMenu;
-
     private String maNguoiDung;
-
-    private MenuSession menuSession;
-    private LinearLayout layoutMenu;
-
     private ImageView imgLogo;
     private HieuUngGlitchLayout layoutGlitch;
     private ConstraintLayout layoutLogo;
@@ -76,11 +73,15 @@ public class ThemBanBeActivity extends AppCompatActivity {
     private EditText edtTimKiemNguoiDung;
     private ImageView imgKhongTimThay;
 
+    private MenuManager menuManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_them_ban_be);
+
+        menuManager = new MenuManager(this, ActivityType.BAN_BE);
 
         setControl();
         setEvent();
@@ -116,64 +117,10 @@ public class ThemBanBeActivity extends AppCompatActivity {
         }
 
 
-        menuSession = new MenuSession(this);
         maNguoiDung = SessionManager.getUserId(ThemBanBeActivity.this);
         layThongTinNguoiDung(maNguoiDung);
         khoiTao();
 
-        txtMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(ThemBanBeActivity.this);
-
-                new ConfirmDialogMenu(ThemBanBeActivity.this).show();
-            }
-        });
-
-        txtTrangChu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(ThemBanBeActivity.this);
-
-                Intent intent = new Intent(ThemBanBeActivity.this, TrangChuActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-
-        txtThoat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(ThemBanBeActivity.this);
-
-                Intent intent = new Intent(ThemBanBeActivity.this, BanBeActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-
-        if (menuSession.isMenuMo()) {
-            layoutMenu.setVisibility(View.VISIBLE);
-            txtMoRongMenu.setText("➖");
-        } else {
-            layoutMenu.setVisibility(View.GONE);
-            txtMoRongMenu.setText("➕");
-        }
-
-        txtMoRongMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (!menuSession.isMenuMo()) {
-                    layoutMenu.setVisibility(View.VISIBLE);
-                    menuSession.setMenuMo(true);
-                    txtMoRongMenu.setText("➖");
-                } else {
-                    layoutMenu.setVisibility(View.GONE);
-                    menuSession.setMenuMo(false);
-                    txtMoRongMenu.setText("➕");
-                }
-            }
-        });
 
         edtTimKiemNguoiDung.addTextChangedListener(
                 new TextWatcher() {
@@ -303,12 +250,6 @@ public class ThemBanBeActivity extends AppCompatActivity {
 
         layoutLogo = findViewById(R.id.layoutLogo);
         layoutGlitch = findViewById(R.id.layoutGlitch);
-        layoutMenu = findViewById(R.id.layoutMenu);
-
-        txtMenu = findViewById(R.id.txtMenu);
-        txtTrangChu = findViewById(R.id.txtTrangChu);
-        txtThoat = findViewById(R.id.txtThoat);
-        txtMoRongMenu = findViewById(R.id.txtMoRongMenu);
 
         viewNhieu = findViewById(R.id.viewNhieu);
 

@@ -4,12 +4,19 @@ import static com.example.numberfindinggame.helper.HinhAnhHelper.chuyenByteSangB
 import static com.example.numberfindinggame.helper.HinhAnhHelper.chuyenStringSangByte;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -30,6 +37,9 @@ import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.manager.MusicManager;
 import com.example.numberfindinggame.helper.NetworkHelper;
+import com.example.numberfindinggame.repository.BanBeRepository;
+import com.example.numberfindinggame.repository.TinNhanRepository;
+import com.example.numberfindinggame.repository.XemChatRepository;
 import com.example.numberfindinggame.session.HieuUngSession;
 import com.example.numberfindinggame.session.NhacHieuUngNenSession;
 import com.example.numberfindinggame.session.SessionManager;
@@ -47,6 +57,7 @@ public class TrangChuActivity extends AppCompatActivity {
     private MaterialCardView cardCaiDat, cardThoat, cardTaiKhoan, cardMap, cardBanBe;
     private ValueEventListener dangHoatDongListener;
 
+
     private NguoiDungRepository nguoiDungRepository = new NguoiDungRepository();
     private ImageView imgLogo;
     private HieuUngGlitchLayout layoutGlitch;
@@ -58,6 +69,11 @@ public class TrangChuActivity extends AppCompatActivity {
     private Integer hieuUng = 4;
     private HieuUngSession hieuUngSession;
     private NhacHieuUngNenSession nhacHieuUngNenSession;
+
+    private TextView txtBanBe;
+    private XemChatRepository xemChatRepository;
+    private String maNguoiDung;
+    private BanBeRepository banBeRepository;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -79,6 +95,11 @@ public class TrangChuActivity extends AppCompatActivity {
     }
 
     private void setEvent() {
+        maNguoiDung = SessionManager.getUserId(this);
+        xemChatRepository = new XemChatRepository();
+        banBeRepository = new BanBeRepository();
+        layTongSoTinNhanChuaXem();
+
         nhacHieuUngNenSession = new NhacHieuUngNenSession(this);
         hieuUngSession = new HieuUngSession(this);
         // Nếu lần đầu tiên chưa có dữ liệu
@@ -298,6 +319,105 @@ public class TrangChuActivity extends AppCompatActivity {
         layoutGlitch = findViewById(R.id.layoutGlitch);
         viewNhieu = findViewById(R.id.viewNhieu);
 
+        txtBanBe = findViewById(R.id.txtBanBe);
+
+    }
+
+    private void layTongSoTinNhanChuaXem() {
+        xemChatRepository.layTongSoTinNhanChuaXem(
+                maNguoiDung,
+                new XemChatRepository.OnTongSoTinNhanChuaXemListener() {
+
+                    @Override
+                    public void onSuccess(int tongSoLuong) {
+                        demSoLoiMoiKetBan(tongSoLuong);
+                    }
+
+                    @Override
+                    public void onFailure(String loi) {
+
+                        Log.e("XEM_CHAT", loi);
+                    }
+                }
+        );
+    }
+
+    private void demSoLoiMoiKetBan(int tongSoLuongTinNhanChuaXem) {
+        banBeRepository.demSoLoiMoiKetBan(
+                maNguoiDung,
+                new BanBeRepository.OnCountLoiMoiListener() {
+
+                    @Override
+                    public void onResult(int soLuong) {
+                        if (soLuong > 0 || tongSoLuongTinNhanChuaXem > 0) {
+                            capNhatTextBanBe(soLuong, tongSoLuongTinNhanChuaXem);
+                        }
+                    }
+                }
+        );
+    }
+
+    private void capNhatTextBanBe(
+            int soLuongLoiMoi,
+            int tongSoLuongTinNhanChuaXem
+    ) {
+
+        String noiDung = "\uD83D\uDC65 Bạn bè";
+
+        if (soLuongLoiMoi > 0) {
+            noiDung += " (" + soLuongLoiMoi + ")";
+        }
+
+        if (tongSoLuongTinNhanChuaXem > 0) {
+            noiDung += " (" + tongSoLuongTinNhanChuaXem + ")";
+        }
+
+        SpannableString spannableString =
+                new SpannableString(noiDung);
+
+        // Màu số lời mời kết bạn
+        if (soLuongLoiMoi > 0) {
+
+            int viTriBatDau = noiDung.indexOf("(");
+            int viTriKetThuc = noiDung.indexOf(")") + 1;
+
+            spannableString.setSpan(
+                    new ForegroundColorSpan(Color.parseColor("#FF9800")),
+                    viTriBatDau,
+                    viTriKetThuc,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+
+            spannableString.setSpan(
+                    new StyleSpan(Typeface.BOLD),
+                    viTriBatDau,
+                    viTriKetThuc,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+        }
+
+        // Màu số tin nhắn chưa xem
+        if (tongSoLuongTinNhanChuaXem > 0) {
+
+            int viTriBatDau = noiDung.lastIndexOf("(");
+            int viTriKetThuc = noiDung.length();
+
+            spannableString.setSpan(
+                    new ForegroundColorSpan(Color.parseColor("#2196F3")),
+                    viTriBatDau,
+                    viTriKetThuc,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+
+            spannableString.setSpan(
+                    new StyleSpan(Typeface.BOLD),
+                    viTriBatDau,
+                    viTriKetThuc,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+        }
+
+        txtBanBe.setText(spannableString);
     }
 
     private void layCaiDat() {

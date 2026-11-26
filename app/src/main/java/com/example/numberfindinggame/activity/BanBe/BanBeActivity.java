@@ -34,6 +34,7 @@ import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.helper.ListViewHelper;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.helper.NetworkHelper;
+import com.example.numberfindinggame.manager.MenuManager;
 import com.example.numberfindinggame.manager.MusicManager;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.model.BanBe;
@@ -54,12 +55,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class BanBeActivity extends AppCompatActivity {
 
     private NguoiDungRepository nguoiDungRepository = new NguoiDungRepository();
-    private TextView txtMenu, txtTrangChu, txtThoat, txtMoRongMenu;
+
 
     private String maNguoiDung;
 
-    private MenuSession menuSession;
-    private LinearLayout layoutMenu;
 
     private ImageView imgLogo;
     private HieuUngGlitchLayout layoutGlitch;
@@ -84,6 +83,7 @@ public class BanBeActivity extends AppCompatActivity {
     private Integer soLoiMoiKetBan = 0;
     private TextView txtLoiMoi;
 
+    private MenuManager menuManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,6 +91,7 @@ public class BanBeActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main_ban_be);
 
+        menuManager = new MenuManager(this);
 
         setControl();
         setEvent();
@@ -125,66 +126,12 @@ public class BanBeActivity extends AppCompatActivity {
         }
 
 
-        menuSession = new MenuSession(this);
         maNguoiDung = SessionManager.getUserId(BanBeActivity.this);
         layThongTinNguoiDung(maNguoiDung);
         demSoLoiMoiKetBan();
 
         khoiTao();
 
-        txtMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(BanBeActivity.this);
-
-                new ConfirmDialogMenu(BanBeActivity.this).show();
-            }
-        });
-
-        txtTrangChu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(BanBeActivity.this);
-
-                Intent intent = new Intent(BanBeActivity.this, TrangChuActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-
-        txtThoat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(BanBeActivity.this);
-
-                Intent intent = new Intent(BanBeActivity.this, TrangChuActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-
-        if (menuSession.isMenuMo()) {
-            layoutMenu.setVisibility(View.VISIBLE);
-            txtMoRongMenu.setText("➖");
-        } else {
-            layoutMenu.setVisibility(View.GONE);
-            txtMoRongMenu.setText("➕");
-        }
-
-        txtMoRongMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (!menuSession.isMenuMo()) {
-                    layoutMenu.setVisibility(View.VISIBLE);
-                    menuSession.setMenuMo(true);
-                    txtMoRongMenu.setText("➖");
-                } else {
-                    layoutMenu.setVisibility(View.GONE);
-                    menuSession.setMenuMo(false);
-                    txtMoRongMenu.setText("➕");
-                }
-            }
-        });
 
         cardThemBanBe.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -476,12 +423,7 @@ public class BanBeActivity extends AppCompatActivity {
 
         layoutLogo = findViewById(R.id.layoutLogo);
         layoutGlitch = findViewById(R.id.layoutGlitch);
-        layoutMenu = findViewById(R.id.layoutMenu);
 
-        txtMenu = findViewById(R.id.txtMenu);
-        txtTrangChu = findViewById(R.id.txtTrangChu);
-        txtThoat = findViewById(R.id.txtThoat);
-        txtMoRongMenu = findViewById(R.id.txtMoRongMenu);
 
         viewNhieu = findViewById(R.id.viewNhieu);
 

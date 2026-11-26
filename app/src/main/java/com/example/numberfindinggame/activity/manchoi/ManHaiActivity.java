@@ -21,6 +21,7 @@ import com.example.numberfindinggame.adapter.MangSongAdapter;
 import com.example.numberfindinggame.dialog.ConfirmDialog;
 import com.example.numberfindinggame.dialog.ConfirmDialogMenu;
 import com.example.numberfindinggame.helper.HieuUngHelper;
+import com.example.numberfindinggame.manager.MenuManChoiManager;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.model.MangSong;
 import com.example.numberfindinggame.model.TimSo;
@@ -38,14 +39,9 @@ public class ManHaiActivity extends AppCompatActivity {
     private RecyclerView rvMang;
     private List<MangSong> mangSongList = new ArrayList<>();
     private MangSongAdapter mangSongAdapter;
-    private TextView txtMenu, txtTrangChu, txtThoat, txtChoiLai, txtMoRongMenu;
-
     private Context context;
-    private LinearLayout linearLayoutChoiLai;
 
-    private MenuSession menuSession;
-    private LinearLayout layoutMenu;
-
+    private MenuManChoiManager menuManChoiManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,13 +49,15 @@ public class ManHaiActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_man_hai);
 
+        menuManChoiManager = new MenuManChoiManager(this);
+
         setControl();
         setEvent();
 
     }
 
     private void setEvent() {
-        menuSession = new MenuSession(this);
+
         context = ManHaiActivity.this;
         khoiTao();
         HieuUngHelper.xuatHienLanLuot(
@@ -68,91 +66,11 @@ public class ManHaiActivity extends AppCompatActivity {
                 100
         );
 
-        txtThoat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(context);
-                chuyenManHinh(ManChoiActivity.class);
-            }
-        });
 
-        txtMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(context);
-
-                new ConfirmDialogMenu(context, 1).show();
-            }
-        });
-
-        txtTrangChu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(context);
-                chuyenManHinh(TrangChuActivity.class);
-            }
-        });
-
-        linearLayoutChoiLai.setVisibility(View.VISIBLE);
-        txtChoiLai.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(context);
-                chuyenManHinh(ManHaiActivity.class);
-            }
-        });
-
-        if (menuSession.isMenuMo()) {
-            layoutMenu.setVisibility(View.VISIBLE);
-            txtMoRongMenu.setText("➖");
-        } else {
-            layoutMenu.setVisibility(View.GONE);
-            txtMoRongMenu.setText("➕");
-        }
-
-        txtMoRongMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (!menuSession.isMenuMo()) {
-                    layoutMenu.setVisibility(View.VISIBLE);
-                    menuSession.setMenuMo(true);
-                    txtMoRongMenu.setText("➖");
-                } else {
-                    layoutMenu.setVisibility(View.GONE);
-                    menuSession.setMenuMo(false);
-                    txtMoRongMenu.setText("➕");
-                }
-            }
-        });
 
 
     }
 
-    private void chuyenManHinh(Class<?> dichDen) {
-        new ConfirmDialog(
-                context,
-                "⚠️Xác nhận",
-                "Bạn đang trong trận, bạn có muốn thực hiện hành động này không? " +
-                        "Thực hiện hành động sau sẽ mất tiến độ chơi hiện tại!",
-                new ConfirmDialog.ConfirmCallback() {
-
-                    @Override
-                    public void onYes() {
-                        SoundManager.playButton(context);
-
-                        Intent intent = new Intent(context, dichDen);
-                        SoundManager.playButton(context);
-                        context.startActivity(intent);
-                        ((Activity) context).finish();
-                    }
-
-                    @Override
-                    public void onNo() {
-
-                    }
-                }
-        ).show();
-    }
 
     private void khoiTao() {
         List<Integer> dsSo = new ArrayList<>();
@@ -196,14 +114,6 @@ public class ManHaiActivity extends AppCompatActivity {
         recyclerViewTimSo = findViewById(R.id.recyclerViewTimSo);
         rvMang = findViewById(R.id.rvMang);
 
-        txtThoat = findViewById(R.id.txtThoat);
-        txtMenu = findViewById(R.id.txtMenu);
-        txtTrangChu = findViewById(R.id.txtTrangChu);
-        txtChoiLai = findViewById(R.id.txtChoiLai);
-        txtMoRongMenu = findViewById(R.id.txtMoRongMenu);
 
-        layoutMenu = findViewById(R.id.layoutMenu);
-
-        linearLayoutChoiLai = findViewById(R.id.linearLayoutChoiLai);
     }
 }

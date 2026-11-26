@@ -30,6 +30,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
@@ -51,6 +52,7 @@ import com.example.numberfindinggame.model.TimSo;
 import com.example.numberfindinggame.model.TinNhan;
 import com.example.numberfindinggame.repository.NguoiDungRepository;
 import com.example.numberfindinggame.repository.TinNhanRepository;
+import com.example.numberfindinggame.repository.XemChatRepository;
 import com.example.numberfindinggame.session.SessionManager;
 import com.example.numberfindinggame.utils.LoadingDialog;
 import com.google.android.material.card.MaterialCardView;
@@ -92,6 +94,16 @@ public class TinNhanActivity extends AppCompatActivity {
 
     private LinearLayout linearLayoutTinNhan, linearLayoutQuayLai;
 
+    private XemChatRepository xemChatRepository;
+
+    private LinearLayoutManager layoutManagerTinNhan;
+
+    private int viTriTinNhanDangXem = RecyclerView.NO_POSITION;
+
+    private int doLechViTriTinNhan = 0;
+
+    private boolean daTaiTinNhanLanDau = false;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -108,6 +120,9 @@ public class TinNhanActivity extends AppCompatActivity {
         nguoiDungRepository = new NguoiDungRepository();
         tinNhanRepository = new TinNhanRepository();
         maNguoiDung = SessionManager.getUserId(context);
+
+        xemChatRepository = new XemChatRepository();
+
 
         if (getIntent().hasExtra(IntentKey.MA_PHONG_CHAT)) {
             maPhongChat = getIntent().getStringExtra(IntentKey.MA_PHONG_CHAT);
@@ -168,29 +183,29 @@ public class TinNhanActivity extends AppCompatActivity {
             }
         });
 
-        linearLayoutQuayLai.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(TinNhanActivity.this);
-
-                Intent intent = new Intent(TinNhanActivity.this, BanBeActivity.class);
-
-                startActivity(intent);
-                finish();
-            }
-        });
-
-        cardQuayLai.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(TinNhanActivity.this);
-
-                Intent intent = new Intent(TinNhanActivity.this, BanBeActivity.class);
-
-                startActivity(intent);
-                finish();
-            }
-        });
+//        linearLayoutQuayLai.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                SoundManager.playButton(TinNhanActivity.this);
+//
+//                Intent intent = new Intent(TinNhanActivity.this, BanBeActivity.class);
+//
+//                startActivity(intent);
+//                finish();
+//            }
+//        });
+//
+//        cardQuayLai.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View view) {
+//                SoundManager.playButton(TinNhanActivity.this);
+//
+//                Intent intent = new Intent(TinNhanActivity.this, BanBeActivity.class);
+//
+//                startActivity(intent);
+//                finish();
+//            }
+//        });
 
         cardGuiTinNhan.setVisibility(View.GONE);
 
@@ -247,7 +262,60 @@ public class TinNhanActivity extends AppCompatActivity {
 
         });
 
+        recyclerViewTinNhan.addOnScrollListener(
+                new RecyclerView.OnScrollListener() {
 
+                    @Override
+                    public void onScrolled(
+                            @NonNull RecyclerView recyclerView,
+                            int dx,
+                            int dy) {
+
+                        super.onScrolled(recyclerView, dx, dy);
+
+                        // Kiểm tra danh sách tin nhắn
+                        if (tinNhanList == null || tinNhanList.isEmpty()) {
+                            return;
+                        }
+
+                        LinearLayoutManager layoutManager =
+                                (LinearLayoutManager)
+                                        recyclerView.getLayoutManager();
+
+                        if (layoutManager == null) return;
+
+                        // Vị trí phần tử cuối cùng đang hiển thị
+                        int viTriCuoi =
+                                layoutManager.findLastVisibleItemPosition();
+
+                        // Kiểm tra đã cuộn đến tin nhắn cuối cùng
+                        if (viTriCuoi == tinNhanList.size() - 1) {
+
+                            xoaXemChat();
+                        }
+                    }
+                });
+
+
+    }
+
+    private void xoaXemChat() {
+        xemChatRepository.xoaXemChat(
+                maNguoiDung,
+                maPhongChat,
+                new XemChatRepository.OnXemChatListener() {
+
+                    @Override
+                    public void onSuccess() {
+                        // Đã xóa dữ liệu xem chat
+                    }
+
+                    @Override
+                    public void onFailure(String loi) {
+                        // Xử lý lỗi
+                    }
+                }
+        );
     }
 
     @Override
@@ -320,6 +388,26 @@ public class TinNhanActivity extends AppCompatActivity {
         tinNhanValueListener = new ValueEventListener() {
             @Override
             public void onDataChange(com.google.firebase.database.DataSnapshot snapshot) {
+
+                if (daTaiTinNhanLanDau && !tinNhanList.isEmpty()) {
+
+                    int viTri =
+                            layoutManagerTinNhan.findFirstVisibleItemPosition();
+
+                    if (viTri != RecyclerView.NO_POSITION) {
+
+                        viTriTinNhanDangXem = viTri;
+
+                        View view =
+                                layoutManagerTinNhan.findViewByPosition(viTri);
+
+                        if (view != null) {
+                            doLechViTriTinNhan =
+                                    layoutManagerTinNhan.getDecoratedTop(view);
+                        }
+                    }
+                }
+
                 tinNhanList.clear();
 
                 for (com.google.firebase.database.DataSnapshot item : snapshot.getChildren()) {
@@ -352,9 +440,34 @@ public class TinNhanActivity extends AppCompatActivity {
 
                 tinNhanAdapter.notifyDataSetChanged();
 
-                if (!tinNhanList.isEmpty()) {
-                    recyclerViewTinNhan.scrollToPosition(tinNhanList.size() - 1);
-                }
+                recyclerViewTinNhan.post(() -> {
+
+                    if (tinNhanList.isEmpty()) return;
+
+                    // Lần đầu tiên tải tin nhắn
+                    if (!daTaiTinNhanLanDau) {
+
+                        recyclerViewTinNhan.scrollToPosition(
+                                tinNhanList.size() - 1
+                        );
+
+                        daTaiTinNhanLanDau = true;
+
+                        return;
+                    }
+
+                    // Khôi phục vị trí đang xem
+                    if (viTriTinNhanDangXem != RecyclerView.NO_POSITION) {
+
+                        layoutManagerTinNhan.scrollToPositionWithOffset(
+                                viTriTinNhanDangXem,
+                                doLechViTriTinNhan
+                        );
+                    }
+
+                    //Hiển thị số tin nhắn chưa xem
+                    laySoLuongTinNhanChuaXem();
+                });
             }
 
             @Override
@@ -376,6 +489,47 @@ public class TinNhanActivity extends AppCompatActivity {
         tinNhanQuery = null;
     }
 
+    private void laySoLuongTinNhanChuaXem() {
+        xemChatRepository.laySoLuongTinNhanChuaXem(
+                maPhongChat,
+                maNguoiDung,
+                new XemChatRepository.OnSoLuongChuaXemListener() {
+
+                    @Override
+                    public void onSuccess(int soLuong) {
+                        // Nhận số lượng tin nhắn chưa xem
+                        SoundManager.playButton(TinNhanActivity.this);
+                        MessageHelper.success(TinNhanActivity.this, "Dữ liệu tin nhắn đã được thay đổi bạn có " + soLuong + " tin nhắn chưa xem");
+                    }
+
+                    @Override
+                    public void onFailure(String loi) {
+                        // Xử lý lỗi
+
+                    }
+                }
+        );
+    }
+
+    private void themHoacCapNhatXemChat() {
+        xemChatRepository.themHoacCapNhatXemChat(
+                maPhongChat,
+                maNguoiDung,
+                new XemChatRepository.OnXemChatListener() {
+
+                    @Override
+                    public void onSuccess() {
+                        // Cập nhật số lượng chưa xem thành công
+                    }
+
+                    @Override
+                    public void onFailure(String loi) {
+                        // Xử lý lỗi
+                    }
+                }
+        );
+    }
+
     private void themTinNhan() {
         tinNhanRepository.themTinNhan(maNguoiDung, maPhongChat, edtTinNhan.getText().toString().trim(), LoaiTinNhan.TEXT, new TinNhanRepository.OnTinNhanListener() {
 
@@ -384,6 +538,7 @@ public class TinNhanActivity extends AppCompatActivity {
                 // Thêm tin nhắn thành công
                 // Có thể cập nhật giao diện tại đây
                 //MessageHelper.success((Activity) context, "Thêm tin nhắn thành công!");
+                themHoacCapNhatXemChat();
                 edtTinNhan.setText("");
             }
 
@@ -403,6 +558,7 @@ public class TinNhanActivity extends AppCompatActivity {
                 // Thêm tin nhắn thành công
                 // Có thể cập nhật giao diện tại đây
                 //MessageHelper.success((Activity) context, "Thêm tin nhắn thành công!");
+                themHoacCapNhatXemChat();
                 edtTinNhan.setText("");
             }
 
@@ -416,15 +572,16 @@ public class TinNhanActivity extends AppCompatActivity {
 
 
     private void khoiTao() {
+
         tinNhanAdapter = new TinNhanAdapter(this, tinNhanList);
+
         tinNhanAdapter.setRecyclerViewBieuCam(recyclerViewBieuCam);
 
-        recyclerViewTinNhan.setLayoutManager(new GridLayoutManager(this, 1));
+        layoutManagerTinNhan = new LinearLayoutManager(this);
+
+        recyclerViewTinNhan.setLayoutManager(layoutManagerTinNhan);
 
         recyclerViewTinNhan.setAdapter(tinNhanAdapter);
-
-
-        //langNgheDanhSachTinNhan();
     }
 
     @Override

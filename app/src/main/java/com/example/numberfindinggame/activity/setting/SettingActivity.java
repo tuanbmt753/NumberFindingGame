@@ -51,6 +51,7 @@ import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.helper.ListViewHelper;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.helper.MusicFileHelper;
+import com.example.numberfindinggame.manager.MenuManager;
 import com.example.numberfindinggame.manager.MusicManager;
 import com.example.numberfindinggame.helper.NetworkHelper;
 import com.example.numberfindinggame.model.HieuUng;
@@ -115,7 +116,7 @@ public class SettingActivity extends AppCompatActivity {
     private ThietBiDangNhapRepository thietBiDangNhapRepository = new ThietBiDangNhapRepository();
 
     private TextView txtXacThucEmailDongMo, txtMaKhoiPhucDongMo;
-    private TextView txtMenu, txtTrangChu, txtThoat, txtMoRongMenu;
+
 
     private SeekBar seekBarBackground, seekBarEffect, seekBarLiveWallpaper;
 
@@ -131,8 +132,6 @@ public class SettingActivity extends AppCompatActivity {
 
     private NguoiDungRepository nguoiDungRepository = new NguoiDungRepository();
 
-    private MenuSession menuSession;
-    private LinearLayout layoutMenu;
 
     private HieuUngGlitchLayout layoutGlitch;
     private GlitchView viewNhieu;
@@ -150,12 +149,16 @@ public class SettingActivity extends AppCompatActivity {
     private List<NhacNen> dsNhacNenGoc = new ArrayList<>();
 
     private NhacNenDongSession nhacNenDongSession;
+    private MenuManager menuManager;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_setting);
+
+        menuManager = new MenuManager(this);
 
         setControl();
         setEvent();
@@ -192,7 +195,7 @@ public class SettingActivity extends AppCompatActivity {
             }, 300);
         }
 
-        menuSession = new MenuSession(this);
+
         thietBiDangNhapAdapter = new ThietBiDangNhapAdapter(this, dsThietBiDangNhap);
         lvThietBiDangNhap.setAdapter(thietBiDangNhapAdapter);
         khoiTao();
@@ -257,58 +260,6 @@ public class SettingActivity extends AppCompatActivity {
             }
         }
 
-        if (menuSession.isMenuMo()) {
-            layoutMenu.setVisibility(View.VISIBLE);
-            txtMoRongMenu.setText("➖");
-        } else {
-            layoutMenu.setVisibility(View.GONE);
-            txtMoRongMenu.setText("➕");
-        }
-
-        txtMoRongMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (!menuSession.isMenuMo()) {
-                    layoutMenu.setVisibility(View.VISIBLE);
-                    menuSession.setMenuMo(true);
-                    txtMoRongMenu.setText("➖");
-                } else {
-                    layoutMenu.setVisibility(View.GONE);
-                    menuSession.setMenuMo(false);
-                    txtMoRongMenu.setText("➕");
-                }
-            }
-        });
-
-        txtThoat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(SettingActivity.this, TrangChuActivity.class);
-                SoundManager.playButton(SettingActivity.this);
-                startActivity(intent);
-                finish();
-            }
-        });
-
-        txtMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(SettingActivity.this);
-
-                new ConfirmDialogMenu(SettingActivity.this).show();
-            }
-        });
-
-        txtTrangChu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(SettingActivity.this);
-
-                Intent intent = new Intent(SettingActivity.this, TrangChuActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
 
         cardMaKhoiPhucDongMo.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -1326,10 +1277,6 @@ public class SettingActivity extends AppCompatActivity {
         txtXacThucEmailDongMo = findViewById(R.id.txtXacThucEmailDongMo);
         txtMaKhoiPhucDongMo = findViewById(R.id.txtMaKhoiPhucDongMo);
 
-        txtThoat = findViewById(R.id.txtThoat);
-        txtMenu = findViewById(R.id.txtMenu);
-        txtTrangChu = findViewById(R.id.txtTrangChu);
-        txtMoRongMenu = findViewById(R.id.txtMoRongMenu);
 
         seekBarEffect = findViewById(R.id.seekBarEffect);
         seekBarBackground = findViewById(R.id.seekBarBackground);
@@ -1343,7 +1290,6 @@ public class SettingActivity extends AppCompatActivity {
         imgQR = findViewById(R.id.imgQR);
         imgLogo = findViewById(R.id.imgLogo);
 
-        layoutMenu = findViewById(R.id.layoutMenu);
 
         layoutLogo = findViewById(R.id.layoutLogo);
         viewNhieu = findViewById(R.id.viewNhieu);
