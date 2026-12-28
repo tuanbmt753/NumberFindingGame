@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
+import com.example.numberfindinggame.activity.manchoi.lamtoan.ManChoiLamToanActivity;
 import com.example.numberfindinggame.adapter.MangSongAdapter;
 import com.example.numberfindinggame.adapter.timminmax.MapChoiTimMinMaxAdapter;
 import com.example.numberfindinggame.constant.LoaiTimSo;
@@ -46,8 +47,7 @@ public class ManMotActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_man_ba);
 
-        menuManChoiManager = new MenuManChoiManager(this, ManChoiTimMinMaxActivity.class);
-
+        menuManChoiManager = new MenuManChoiManager(this, ManChoiLamToanActivity.class, manChoi);
         setControl();
         setEvent();
 

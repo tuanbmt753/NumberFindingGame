@@ -12,11 +12,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.manchoi.lamtoan.ManBaActivity;
-import com.example.numberfindinggame.activity.manchoi.lamtoan.ManBonActivity;
-import com.example.numberfindinggame.activity.manchoi.lamtoan.ManHaiActivity;
 import com.example.numberfindinggame.activity.manchoi.lamtoan.ManMotActivity;
-import com.example.numberfindinggame.activity.manchoi.lamtoan.ManNamActivity;
+import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.model.ManChoi;
 
@@ -65,7 +62,7 @@ public class ManChoiLamToanAdapter extends RecyclerView.Adapter<ManChoiLamToanAd
         holder.tvManChoi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                chonManChoi(holder);
+                chonManChoi(holder, position + 1);
             }
         });
 
@@ -80,25 +77,16 @@ public class ManChoiLamToanAdapter extends RecyclerView.Adapter<ManChoiLamToanAd
 
     }
 
-    private void chonManChoi(ViewHolder holder) {
-
-        if ("1".equals(holder.tvManChoi.getText().toString())) {
-            chuyenManHinh(ManMotActivity.class);
-        } else if ("2".equals(holder.tvManChoi.getText().toString())) {
-            chuyenManHinh(ManHaiActivity.class);
-        } else if ("3".equals(holder.tvManChoi.getText().toString())) {
-            chuyenManHinh(ManBaActivity.class);
-        } else if ("4".equals(holder.tvManChoi.getText().toString())) {
-            chuyenManHinh(ManBonActivity.class);
-        } else if ("5".equals(holder.tvManChoi.getText().toString())) {
-            chuyenManHinh(ManNamActivity.class);
-        }
-
+    private void chonManChoi(ViewHolder holder, Integer position) {
+        chuyenManHinh(ManMotActivity.class, position);
     }
 
-    private void chuyenManHinh(Class<?> dichDen) {
+    private void chuyenManHinh(Class<?> dichDen, Integer position) {
         Intent intent = new Intent(context, dichDen);
         SoundManager.playButton(context);
+
+        intent.putExtra(IntentKey.MAN_CHOI, position);
+        intent.putExtra(IntentKey.SIZE_MAN_CHOI, getItemCount());
         context.startActivity(intent);
         ((Activity) context).finish();
     }

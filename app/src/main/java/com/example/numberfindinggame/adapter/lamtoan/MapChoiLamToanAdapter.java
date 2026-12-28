@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.manchoi.lamtoan.ManChoiLamToanActivity;
 import com.example.numberfindinggame.adapter.MangSongAdapter;
+import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.constant.LoaiKieuChoi;
 import com.example.numberfindinggame.dialog.ConfirmDialogLamToan;
 import com.example.numberfindinggame.dialog.ConfirmDialogManChoi;
@@ -44,13 +45,16 @@ public class MapChoiLamToanAdapter extends RecyclerView.Adapter<MapChoiLamToanAd
     private Integer manChoi = 0;
 
     private Class<?> dichDen;
+    private Integer sizeManChoi = -1;
 
-    public MapChoiLamToanAdapter(Context context, List<LamToan> lamToanList, Integer manChoi, Class<?> dichDen) {
+
+    public MapChoiLamToanAdapter(Context context, List<LamToan> lamToanList, Integer manChoi, Class<?> dichDen, Integer sizeManChoi) {
         this.context = context;
         this.lamToanList = lamToanList;
         mangChoi = 5;
         this.manChoi = manChoi;
         this.dichDen = dichDen;
+        this.sizeManChoi = sizeManChoi;
 
         maNguoiDung = SessionManager.getUserId(context);
 
@@ -153,8 +157,13 @@ public class MapChoiLamToanAdapter extends RecyclerView.Adapter<MapChoiLamToanAd
                         int hanhDong = 2;
 
                         if (dichDen != null) {
-                            hanhDong = 3;
+                            if (sizeManChoi == manChoi) {
+                                hanhDong = 2;
+                            } else {
+                                hanhDong = 3;
+                            }
                         }
+
 
                         // Đã lưu hoặc tiến trình cũ đã cao hơn
                         menuKetThuc(context, "✔\uFE0F Thành công", "\uD83C\uDF89 Bạn đã hoàn thành màn chơi hiện tại?", hanhDong);
@@ -184,6 +193,9 @@ public class MapChoiLamToanAdapter extends RecyclerView.Adapter<MapChoiLamToanAd
             public void onChoiLai() {
                 SoundManager.playButton(context);
                 Intent intent = new Intent(context, context.getClass());
+                intent.putExtra(IntentKey.MAN_CHOI, manChoi);
+                intent.putExtra(IntentKey.SIZE_MAN_CHOI, getItemCount());
+
                 context.startActivity(intent);
                 ((Activity) context).finish();
             }
@@ -193,6 +205,9 @@ public class MapChoiLamToanAdapter extends RecyclerView.Adapter<MapChoiLamToanAd
                 SoundManager.playButton(context);
                 if (dichDen != null) {
                     Intent intent = new Intent(context, dichDen);
+                    intent.putExtra(IntentKey.MAN_CHOI, manChoi + 1);
+                    intent.putExtra(IntentKey.SIZE_MAN_CHOI, getItemCount());
+
                     context.startActivity(intent);
                     ((Activity) context).finish();
                 }

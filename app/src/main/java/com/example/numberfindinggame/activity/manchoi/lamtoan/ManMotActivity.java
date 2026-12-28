@@ -10,11 +10,14 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
+import com.example.numberfindinggame.activity.home.TrangChuActivity;
 import com.example.numberfindinggame.adapter.lamtoan.MapChoiLamToanAdapter;
 import com.example.numberfindinggame.adapter.MangSongAdapter;
+import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.helper.DocSoHelper;
 import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.helper.LamToanHelper;
+import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.manager.MenuManChoiManager;
 import com.example.numberfindinggame.model.LamToan;
 import com.example.numberfindinggame.model.MangSong;
@@ -39,13 +42,13 @@ public class ManMotActivity extends AppCompatActivity {
     private Integer manChoi = -1;
     private Integer soPhepTinh = -1;
 
+    private Integer sizeManChoi = -1;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_man_mot_lam_toan);
-
-        menuManChoiManager = new MenuManChoiManager(this, ManChoiLamToanActivity.class);
 
         setControl();
         setEvent();
@@ -54,7 +57,13 @@ public class ManMotActivity extends AppCompatActivity {
 
     private void setEvent() {
 
-        manChoi = 1;
+        if (getIntent().hasExtra(IntentKey.MAN_CHOI)) {
+            manChoi = getIntent().getIntExtra(IntentKey.MAN_CHOI, 1);
+            sizeManChoi = getIntent().getIntExtra(IntentKey.SIZE_MAN_CHOI, 1);
+            //MessageHelper.success(this, "Man choi:" + manChoi);
+        }
+
+        menuManChoiManager = new MenuManChoiManager(this, ManChoiLamToanActivity.class, manChoi, sizeManChoi);
 
         txtManChoi.setText("Màn " + DocSoHelper.docSo(manChoi));
         txtCauHoi.setText("Hoàn thành các phép tính sau ?");
@@ -105,7 +114,7 @@ public class ManMotActivity extends AppCompatActivity {
     private void khoiTao() {
         khoiTaoManChoi();
 
-        mapChoiLamToanAdapter = new MapChoiLamToanAdapter(this, lamToanList, manChoi, ManHaiActivity.class);
+        mapChoiLamToanAdapter = new MapChoiLamToanAdapter(this, lamToanList, manChoi, ManMotActivity.class, sizeManChoi);
         recyclerViewLamToan.setLayoutManager(new GridLayoutManager(this, 1));
         recyclerViewLamToan.setAdapter(mapChoiLamToanAdapter);
 

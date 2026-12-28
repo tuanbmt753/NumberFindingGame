@@ -10,6 +10,8 @@ import android.widget.TextView;
 
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.home.TrangChuActivity;
+import com.example.numberfindinggame.activity.manchoi.lamtoan.ManMotActivity;
+import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.dialog.ConfirmDialog;
 import com.example.numberfindinggame.dialog.ConfirmDialogMenu;
 import com.example.numberfindinggame.session.MenuSession;
@@ -30,10 +32,23 @@ public class MenuManChoiManager {
 
     private MenuSession menuSession;
     private Class<?> dichDen;
+    private Integer manChoi;
+    private Integer sizeManChoi;
 
-    public MenuManChoiManager(Activity activity, Class<?> dichDen) {
+    public MenuManChoiManager(Activity activity, Class<?> dichDen, Integer manChoi) {
         this.activity = activity;
         this.dichDen = dichDen;
+        this.manChoi = manChoi;
+
+        setControl();
+        setEvent();
+    }
+
+    public MenuManChoiManager(Activity activity, Class<?> dichDen, Integer manChoi, Integer sizeManChoi) {
+        this.activity = activity;
+        this.dichDen = dichDen;
+        this.manChoi = manChoi;
+        this.sizeManChoi = sizeManChoi;
 
         setControl();
         setEvent();
@@ -118,6 +133,8 @@ public class MenuManChoiManager {
                         SoundManager.playButton(activity);
 
                         Intent intent = new Intent(activity, dichDen);
+                        intent.putExtra(IntentKey.MAN_CHOI, manChoi);
+                        intent.putExtra(IntentKey.SIZE_MAN_CHOI, sizeManChoi);
 
                         activity.startActivity(intent);
                         activity.finish();

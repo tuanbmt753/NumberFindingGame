@@ -65,18 +65,7 @@
         <activity
             android:name=".activity.manchoi.lamtoan.ManMotActivity"
             android:exported="false" />
-        <activity
-            android:name=".activity.manchoi.lamtoan.ManHaiActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activity.manchoi.lamtoan.ManBaActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activity.manchoi.lamtoan.ManNamActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activity.manchoi.lamtoan.ManBonActivity"
-            android:exported="false" />
+
         <activity
             android:name=".activity.manchoi.timminmax.ManChinActivity"
             android:exported="false" />
