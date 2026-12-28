@@ -30,6 +30,7 @@ import com.example.numberfindinggame.helper.GlitchView;
 import com.example.numberfindinggame.helper.HieuUngGlitchLayout;
 import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.helper.ThietBiDangNhapHelper;
+import com.example.numberfindinggame.manager.HieuUngLogoManager;
 import com.example.numberfindinggame.manager.MusicManager;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.session.HieuUngSession;
@@ -73,6 +74,7 @@ public class DangNhapActivity extends AppCompatActivity {
     private Integer hieuUng = 4;
     private Handler handler = new Handler(Looper.getMainLooper());
     private NhacHieuUngNenSession nhacHieuUngNenSession;
+    private HieuUngLogoManager hieuUngLogoManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -102,15 +104,15 @@ public class DangNhapActivity extends AppCompatActivity {
             hieuUngSession.setHieuUng(hieuUng);
 
         }
-        hieuUng = hieuUngSession.getHieuUng();
-        if (hieuUng == 3 || hieuUng == 4) {
-            SoundManager.playElectric(DangNhapActivity.this);
-            layoutGlitch.postDelayed(() -> {
+        // Khởi tạo hiệu ứng logo
+        hieuUngLogoManager = new HieuUngLogoManager(
+                this,
+                layoutLogo,
+                layoutGlitch,
+                viewNhieu
+        );
 
-                handler.post(glitchRunnable);
-
-            }, 300);
-        }
+        hieuUngLogoManager.khoiTao();
 
 
         txtLoiEmail.setText("");
@@ -577,51 +579,30 @@ public class DangNhapActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        handler.removeCallbacks(glitchRunnable);
+    protected void onStart() {
+        super.onStart();
+
+        if (hieuUngLogoManager != null) {
+            hieuUngLogoManager.tiepTuc();
+        }
     }
 
-    private Runnable glitchRunnable = new Runnable() {
-        @Override
-        public void run() {
-
-            if (hieuUng == 3) {
-
-                // =========================
-                // HIỆU ỨNG 3
-                // =========================
-
-                viewNhieu.setVisibility(View.VISIBLE);
-                layoutLogo.setAlpha(0f);
-
-                // Hiệu ứng logo xuất hiện glitch
-                HieuUngHelper.hieuUngGlitch(layoutLogo);
-
-                // Hiệu ứng nhiễu màn hình
-                viewNhieu.startGlitch(900);
-
-            } else if (hieuUng == 4) {
-                viewNhieu.setVisibility(View.GONE);
-                // =========================
-                // HIỆU ỨNG 4
-                // =========================
-
-                layoutGlitch.batDauGlitch(900);
-            }
-
-            // Phát nhạc electric.mp3
-            // Chỉ phát âm thanh hiệu ứng khi đang bật
-            if (nhacHieuUngNenSession.isNhacHieuUng()) {
-                SoundManager.playElectric(DangNhapActivity.this);
-            }
-
-            // Nếu đang là hiệu ứng 3 hoặc 4
-            // thì 7 giây sau chạy lại
-            if (hieuUng == 3 || hieuUng == 4) {
-                handler.postDelayed(this, 7000);
-            }
+    @Override
+    protected void onStop() {
+        if (hieuUngLogoManager != null) {
+            hieuUngLogoManager.tamDung();
         }
-    };
 
+        super.onStop();
+    }
+
+    @Override
+    protected void onDestroy() {
+
+        if (hieuUngLogoManager != null) {
+            hieuUngLogoManager.dungHieuUng();
+        }
+
+        super.onDestroy();
+    }
 }

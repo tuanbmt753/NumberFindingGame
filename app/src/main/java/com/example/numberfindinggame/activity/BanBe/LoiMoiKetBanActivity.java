@@ -27,6 +27,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.home.TrangChuActivity;
 import com.example.numberfindinggame.adapter.LoiMoiKetBanAdapter;
+import com.example.numberfindinggame.constant.ActivityType;
 import com.example.numberfindinggame.dialog.ConfirmDialogMenu;
 import com.example.numberfindinggame.helper.GlitchView;
 import com.example.numberfindinggame.helper.HieuUngGlitchLayout;
@@ -34,6 +35,7 @@ import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.helper.ListViewHelper;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.helper.NetworkHelper;
+import com.example.numberfindinggame.manager.MenuManager;
 import com.example.numberfindinggame.manager.MusicManager;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.model.BanBe;
@@ -53,12 +55,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class LoiMoiKetBanActivity extends AppCompatActivity {
 
     private NguoiDungRepository nguoiDungRepository = new NguoiDungRepository();
-    private TextView txtMenu, txtTrangChu, txtThoat, txtMoRongMenu;
+
 
     private String maNguoiDung;
 
-    private MenuSession menuSession;
-    private LinearLayout layoutMenu;
 
     private ImageView imgLogo;
     private HieuUngGlitchLayout layoutGlitch;
@@ -79,6 +79,7 @@ public class LoiMoiKetBanActivity extends AppCompatActivity {
     private EditText edtTimKiem;
 
     private ImageView imgKhongTimThay;
+    private MenuManager menuManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -86,6 +87,7 @@ public class LoiMoiKetBanActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_loi_moi_ket_ban);
 
+        menuManager = new MenuManager(this, ActivityType.BAN_BE);
 
         setControl();
         setEvent();
@@ -123,63 +125,7 @@ public class LoiMoiKetBanActivity extends AppCompatActivity {
         }
 
 
-        menuSession = new MenuSession(this);
-
         layThongTinNguoiDung(maNguoiDung);
-
-        txtMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(LoiMoiKetBanActivity.this);
-
-                new ConfirmDialogMenu(LoiMoiKetBanActivity.this).show();
-            }
-        });
-
-        txtTrangChu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(LoiMoiKetBanActivity.this);
-
-                Intent intent = new Intent(LoiMoiKetBanActivity.this, TrangChuActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-
-        txtThoat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(LoiMoiKetBanActivity.this);
-
-                Intent intent = new Intent(LoiMoiKetBanActivity.this, BanBeActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-
-        if (menuSession.isMenuMo()) {
-            layoutMenu.setVisibility(View.VISIBLE);
-            txtMoRongMenu.setText("➖");
-        } else {
-            layoutMenu.setVisibility(View.GONE);
-            txtMoRongMenu.setText("➕");
-        }
-
-        txtMoRongMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (!menuSession.isMenuMo()) {
-                    layoutMenu.setVisibility(View.VISIBLE);
-                    menuSession.setMenuMo(true);
-                    txtMoRongMenu.setText("➖");
-                } else {
-                    layoutMenu.setVisibility(View.GONE);
-                    menuSession.setMenuMo(false);
-                    txtMoRongMenu.setText("➕");
-                }
-            }
-        });
 
 
         edtTimKiem.addTextChangedListener(
@@ -345,12 +291,7 @@ public class LoiMoiKetBanActivity extends AppCompatActivity {
 
         layoutLogo = findViewById(R.id.layoutLogo);
         layoutGlitch = findViewById(R.id.layoutGlitch);
-        layoutMenu = findViewById(R.id.layoutMenu);
 
-        txtMenu = findViewById(R.id.txtMenu);
-        txtTrangChu = findViewById(R.id.txtTrangChu);
-        txtThoat = findViewById(R.id.txtThoat);
-        txtMoRongMenu = findViewById(R.id.txtMoRongMenu);
 
         viewNhieu = findViewById(R.id.viewNhieu);
 

@@ -52,7 +52,12 @@ public class FirebaseManager {
     public static DatabaseReference tinNhan() {
         return database.getReference("TinNhan");
     }
+
     public static DatabaseReference xemChat() {
         return database.getReference("XemChat");
+    }
+
+    public static DatabaseReference kieuChoi() {
+        return database.getReference("KieuChoi");
     }
 }

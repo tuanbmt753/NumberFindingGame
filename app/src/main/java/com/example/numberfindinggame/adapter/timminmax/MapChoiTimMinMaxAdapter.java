@@ -1,4 +1,4 @@
-package com.example.numberfindinggame.adapter;
+package com.example.numberfindinggame.adapter.timminmax;
 
 import android.app.Activity;
 import android.content.Context;
@@ -13,45 +13,69 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.manchoi.ManBaActivity;
-import com.example.numberfindinggame.activity.manchoi.ManChoiActivity;
-import com.example.numberfindinggame.activity.manchoi.ManHaiActivity;
+import com.example.numberfindinggame.activity.manchoi.timminmax.ManChoiTimMinMaxActivity;
+import com.example.numberfindinggame.adapter.MangSongAdapter;
+import com.example.numberfindinggame.constant.IntentKey;
+import com.example.numberfindinggame.constant.LoaiKieuChoi;
+import com.example.numberfindinggame.constant.LoaiTimSo;
 import com.example.numberfindinggame.dialog.ConfirmDialogManChoi;
 import com.example.numberfindinggame.helper.MessageHelper;
-import com.example.numberfindinggame.session.SessionManager;
 import com.example.numberfindinggame.manager.SoundManager;
-import com.example.numberfindinggame.model.ManChoi;
 import com.example.numberfindinggame.model.MangSong;
 import com.example.numberfindinggame.model.TimSo;
-import com.example.numberfindinggame.repository.ManChoiRepository;
+import com.example.numberfindinggame.repository.KieuChoiRepository;
+import com.example.numberfindinggame.session.SessionManager;
 
 import java.util.List;
 
-public class ManHaiAdapter extends RecyclerView.Adapter<ManHaiAdapter.ViewHolder> {
+public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinMaxAdapter.ViewHolder> {
 
     private Context context;
     private List<TimSo> timSoList;
-    private int minSo;
+    private int minSo = -1;
+    private int maxSo = -1;
 
     private int mangChoi;
 
     private List<MangSong> mangSongList;
     private MangSongAdapter mangSongAdapter;
-    private ManChoiRepository manChoiRepository;
+
 
     private String maNguoiDung;
 
     private Integer soDaTim = 0;
+    private KieuChoiRepository kieuChoiRepository;
 
-    public ManHaiAdapter(Context context, List<TimSo> timSoList) {
+    private Class<?> dichDen;
+    private Integer manChoi = 0;
+    private Integer soCanTim = 0;
+
+    private String loaiTimSo;
+    private Integer sizeManChoi = -1;
+
+    public MapChoiTimMinMaxAdapter(Context context, List<TimSo> timSoList, Integer manChoi, Integer soCanTim, Class<?> dichDen, String loaiTimSo, Integer sizeManChoi) {
         this.context = context;
         this.timSoList = timSoList;
         mangChoi = 5;
+        this.dichDen = dichDen;
+        this.manChoi = manChoi;
+        this.soCanTim = soCanTim;
+        this.loaiTimSo = loaiTimSo;
+        this.sizeManChoi = sizeManChoi;
+
         maNguoiDung = SessionManager.getUserId(context);
 
-        timSoBeNhat();
+        if (loaiTimSo.equals(LoaiTimSo.TIM_MIN)) {
+            timSoBeNhat();
+        } else if (loaiTimSo.equals(LoaiTimSo.TIM_MAX)) {
+            timSoLonNhat();
+        }
+
+        kieuChoiRepository = new KieuChoiRepository();
+
     }
 
+    //Tìm số bé nhất
     private void timSoBeNhat() {
         if (timSoList != null && !timSoList.isEmpty()) {
 
@@ -72,11 +96,32 @@ public class ManHaiAdapter extends RecyclerView.Adapter<ManHaiAdapter.ViewHolder
         }
     }
 
+    //Tìm số lớn nhất
+    private void timSoLonNhat() {
+        if (timSoList != null && !timSoList.isEmpty()) {
+
+            for (TimSo item : timSoList) {
+                if (item.getSo() != -1) {
+                    maxSo = item.getSo();
+                    break;
+                }
+            }
+
+            for (TimSo item : timSoList) {
+                if (item.getSo() != -1) {
+                    if (item.getSo() > maxSo) {
+                        maxSo = item.getSo();
+                    }
+                }
+            }
+        }
+    }
+
 
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.item_tim_so, parent, false);
+        View view = LayoutInflater.from(context).inflate(R.layout.item_tim_so_min_max_man_chin, parent, false);
         return new ViewHolder(view);
     }
 
@@ -97,29 +142,57 @@ public class ManHaiAdapter extends RecyclerView.Adapter<ManHaiAdapter.ViewHolder
                 menuKetThuc(context, "❌ Rất tiếc!", "\uD83D\uDE22 Bạn đã không hoàn thành màn chơi hiện tại? Hãy chơi lại và cố gắng đạt kết quả tốt hơn.", 2);
             } else {
                 int so = timSo.getSo();
-                if (so == minSo) {
+                int soPhaiTim = -1;
+                if (loaiTimSo.equals(LoaiTimSo.TIM_MAX)) {
+                    soPhaiTim = maxSo;
+                } else if (loaiTimSo.equals(LoaiTimSo.TIM_MIN)) {
+                    soPhaiTim = minSo;
+                }
+
+                if (so == soPhaiTim) {
                     //MessageHelper.success((Activity) context, "Số bé nhất là: " + so);
 
                     soDaTim = soDaTim + 1;
                     timSo.setSo(-1);
                     notifyDataSetChanged();
-                    timSoBeNhat();
-                    if (soDaTim == 2) {
-                        long ngay = System.currentTimeMillis();
-                        ManChoi manChoi = new ManChoi(maNguoiDung, 2, ngay, ngay);
-                        //MessageHelper.success((Activity) context, "Hoàn thành màn chơi: " + so);
-                        ManChoiRepository.themHoacCapNhat(manChoi, new ManChoiRepository.OnCompleteListener() {
-                            @Override
-                            public void onSuccess() {
-                                //MessageHelper.success((Activity) context, "Lưu màn chơi thành công");
-                                menuKetThuc(context, "✔\uFE0F Thành công", "\uD83C\uDF89 Bạn đã hoàn thành màn chơi hiện tại?", 3);
-                            }
 
-                            @Override
-                            public void onFailed(String error) {
-                                MessageHelper.error((Activity) context, error);
-                            }
-                        });
+
+                    if (loaiTimSo.equals(LoaiTimSo.TIM_MAX)) {
+                        timSoLonNhat();
+                    } else if (loaiTimSo.equals(LoaiTimSo.TIM_MIN)) {
+                        timSoBeNhat();
+                    }
+
+                    //Số cần tìm là theo soCanTim
+                    if (soDaTim == soCanTim) {
+                        kieuChoiRepository.luuKieuChoi(
+                                maNguoiDung,
+                                LoaiKieuChoi.TIM_MIN_MAX,
+                                manChoi,
+                                new KieuChoiRepository.OnKieuChoiListener() {
+
+                                    @Override
+                                    public void onSuccess() {
+                                        int hanhDong = 2;
+
+                                        if (dichDen != null) {
+                                            if (sizeManChoi == manChoi) {
+                                                hanhDong = 2;
+                                            } else {
+                                                hanhDong = 3;
+                                            }
+                                        }
+                                        // Đã lưu hoặc tiến trình cũ đã cao hơn
+                                        menuKetThuc(context, "✔\uFE0F Thành công", "\uD83C\uDF89 Bạn đã hoàn thành màn chơi hiện tại?", hanhDong);
+                                    }
+
+                                    @Override
+                                    public void onFailure(String loi) {
+                                        // Xử lý lỗi
+                                        MessageHelper.error((Activity) context, loi);
+                                    }
+                                }
+                        );
                     }
 
 
@@ -148,7 +221,7 @@ public class ManHaiAdapter extends RecyclerView.Adapter<ManHaiAdapter.ViewHolder
             @Override
             public void onManChoi() {
                 SoundManager.playButton(context);
-                Intent intent = new Intent(context, ManChoiActivity.class);
+                Intent intent = new Intent(context, ManChoiTimMinMaxActivity.class);
                 context.startActivity(intent);
                 ((Activity) context).finish();
             }
@@ -156,7 +229,11 @@ public class ManHaiAdapter extends RecyclerView.Adapter<ManHaiAdapter.ViewHolder
             @Override
             public void onChoiLai() {
                 SoundManager.playButton(context);
-                Intent intent = new Intent(context, ManHaiActivity.class);
+                Intent intent = new Intent(context, context.getClass());
+
+                intent.putExtra(IntentKey.MAN_CHOI, manChoi);
+                intent.putExtra(IntentKey.SIZE_MAN_CHOI, sizeManChoi);
+
                 context.startActivity(intent);
                 ((Activity) context).finish();
             }
@@ -164,9 +241,15 @@ public class ManHaiAdapter extends RecyclerView.Adapter<ManHaiAdapter.ViewHolder
             @Override
             public void onTiepTheo() {
                 SoundManager.playButton(context);
-                Intent intent = new Intent(context, ManBaActivity.class);
-                context.startActivity(intent);
-                ((Activity) context).finish();
+                if (dichDen != null) {
+                    Intent intent = new Intent(context, dichDen);
+
+                    intent.putExtra(IntentKey.MAN_CHOI, manChoi + 1);
+                    intent.putExtra(IntentKey.SIZE_MAN_CHOI, sizeManChoi);
+
+                    context.startActivity(intent);
+                    ((Activity) context).finish();
+                }
             }
         }).show();
 

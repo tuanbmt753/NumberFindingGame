@@ -14,6 +14,7 @@ import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.constant.LoaiTinNhan;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.repository.TinNhanRepository;
+import com.example.numberfindinggame.repository.XemChatRepository;
 import com.example.numberfindinggame.session.SessionManager;
 import com.google.android.material.imageview.ShapeableImageView;
 
@@ -29,6 +30,8 @@ public class BieuCamAdapter
     private String maPhongChat;
 
     private RecyclerView recyclerViewBieuCam;
+
+    private XemChatRepository xemChatRepository;
 
     public String getMaPhongChat() {
         return maPhongChat;
@@ -46,6 +49,7 @@ public class BieuCamAdapter
         this.danhSachBieuCam = danhSachBieuCam;
         tinNhanRepository = new TinNhanRepository();
         maNguoiDung = SessionManager.getUserId(context);
+        xemChatRepository = new XemChatRepository();
     }
 
     public RecyclerView getRecyclerViewBieuCam() {
@@ -96,12 +100,31 @@ public class BieuCamAdapter
         return danhSachBieuCam.size();
     }
 
+    private void themHoacCapNhatXemChat() {
+        xemChatRepository.themHoacCapNhatXemChat(
+                maPhongChat,
+                maNguoiDung,
+                new XemChatRepository.OnXemChatListener() {
+
+                    @Override
+                    public void onSuccess() {
+                        // Cập nhật số lượng chưa xem thành công
+                    }
+
+                    @Override
+                    public void onFailure(String loi) {
+                        // Xử lý lỗi
+                    }
+                }
+        );
+    }
+
     private void themTinNhan(String noiDung, String loaiTinNhan) {
         tinNhanRepository.themTinNhan(maNguoiDung, maPhongChat, noiDung, loaiTinNhan, new TinNhanRepository.OnTinNhanListener() {
 
             @Override
             public void onSuccess(String maTinNhan) {
-
+                themHoacCapNhatXemChat();
             }
 
             @Override

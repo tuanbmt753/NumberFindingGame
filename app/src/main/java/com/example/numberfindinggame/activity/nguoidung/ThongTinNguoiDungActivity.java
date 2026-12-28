@@ -42,6 +42,7 @@ import com.example.numberfindinggame.helper.DeviceHelper;
 import com.example.numberfindinggame.helper.HinhAnhHelper;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.helper.NetworkHelper;
+import com.example.numberfindinggame.manager.MenuManager;
 import com.example.numberfindinggame.session.MenuSession;
 import com.example.numberfindinggame.session.NhacNenDongSession;
 import com.example.numberfindinggame.session.SessionManager;
@@ -59,7 +60,7 @@ import com.google.android.material.card.MaterialCardView;
 public class ThongTinNguoiDungActivity extends AppCompatActivity {
 
     private TextView txtTenNguoiDung, txtMaNguoiDung, txtEmail, txtUsername, txtNgayTao;
-    private TextView txtMenu, txtTrangChu, txtThoat, txtMoRongMenu;
+
     private NguoiDungRepository nguoiDungRepository = new NguoiDungRepository();
 
     private ImageView imgAvatar, imgHinhNen;
@@ -83,14 +84,14 @@ public class ThongTinNguoiDungActivity extends AppCompatActivity {
     private TextView txtHuy;
 
     private String oldVideoUrl;
-    private MenuSession menuSession;
-    private LinearLayout layoutMenu;
+
 
     private NhacNenDongSession nhacNenDongSession;
 
     private String activityType = ActivityType.THONG_TIN_NGUOI_DUNG;
 
     private LinearLayout layoutBottom;
+    private MenuManager menuManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -117,9 +118,10 @@ public class ThongTinNguoiDungActivity extends AppCompatActivity {
         } else {
             layoutBottom.setVisibility(View.GONE);
         }
+        menuManager = new MenuManager(this, activityType);
 
         nhacNenDongSession = new NhacNenDongSession(this);
-        menuSession = new MenuSession(this);
+
         linearLayoutTienDoTaiLen.setVisibility(View.GONE);
         exoPlayer = new ExoPlayer.Builder(this).build();
         playerView.setPlayer(exoPlayer);
@@ -187,76 +189,6 @@ public class ThongTinNguoiDungActivity extends AppCompatActivity {
 
         );
 
-
-        if (menuSession.isMenuMo()) {
-            layoutMenu.setVisibility(View.VISIBLE);
-            txtMoRongMenu.setText("➖");
-        } else {
-            layoutMenu.setVisibility(View.GONE);
-            txtMoRongMenu.setText("➕");
-        }
-
-        txtMoRongMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (!menuSession.isMenuMo()) {
-                    layoutMenu.setVisibility(View.VISIBLE);
-                    menuSession.setMenuMo(true);
-                    txtMoRongMenu.setText("➖");
-                } else {
-                    layoutMenu.setVisibility(View.GONE);
-                    menuSession.setMenuMo(false);
-                    txtMoRongMenu.setText("➕");
-                }
-            }
-        });
-
-
-        txtMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(ThongTinNguoiDungActivity.this);
-
-                new ConfirmDialogMenu(ThongTinNguoiDungActivity.this, exoPlayer, ActivityType.THONG_TIN_NGUOI_DUNG).show();
-            }
-        });
-
-        txtTrangChu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(ThongTinNguoiDungActivity.this);
-
-                Intent intent = new Intent(ThongTinNguoiDungActivity.this, TrangChuActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-
-        txtThoat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(ThongTinNguoiDungActivity.this);
-                if (activityType.equals(ActivityType.THONG_TIN_NGUOI_DUNG)) {
-                    Intent intent = new Intent(ThongTinNguoiDungActivity.this, TrangChuActivity.class);
-                    startActivity(intent);
-                    finish();
-                } else if (activityType.equals(ActivityType.BAN_BE)) {
-                    Intent intent = new Intent(ThongTinNguoiDungActivity.this, BanBeActivity.class);
-                    startActivity(intent);
-                    finish();
-                } else if (activityType.equals(ActivityType.LOI_MOI_KET_BAN)) {
-                    Intent intent = new Intent(ThongTinNguoiDungActivity.this, LoiMoiKetBanActivity.class);
-                    startActivity(intent);
-                    finish();
-                } else if (activityType.equals(ActivityType.THEM_BAN_BE)) {
-                    Intent intent = new Intent(ThongTinNguoiDungActivity.this, ThemBanBeActivity.class);
-                    startActivity(intent);
-                    finish();
-                }
-
-
-            }
-        });
 
         imgAvatar.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -941,12 +873,6 @@ public class ThongTinNguoiDungActivity extends AppCompatActivity {
     }
 
     private void setControl() {
-        txtMenu = findViewById(R.id.txtMenu);
-        txtTrangChu = findViewById(R.id.txtTrangChu);
-        txtThoat = findViewById(R.id.txtThoat);
-        txtMoRongMenu = findViewById(R.id.txtMoRongMenu);
-
-
         txtTenNguoiDung = findViewById(R.id.txtTenNguoiDung);
         txtMaNguoiDung = findViewById(R.id.txtMaNguoiDung);
         txtEmail = findViewById(R.id.txtEmail);
@@ -965,7 +891,6 @@ public class ThongTinNguoiDungActivity extends AppCompatActivity {
         txtHuy = findViewById(R.id.txtHuy);
         seekBarBTaiLen = findViewById(R.id.seekBarBTaiLen);
 
-        layoutMenu = findViewById(R.id.layoutMenu);
         layoutBottom = findViewById(R.id.layoutBottom);
 
 

@@ -7,7 +7,14 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.net.Uri;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -22,12 +29,14 @@ import androidx.media3.ui.PlayerView;
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.BanBe.BanBeActivity;
 import com.example.numberfindinggame.activity.home.TrangChuActivity;
-import com.example.numberfindinggame.activity.manchoi.ManChoiActivity;
+import com.example.numberfindinggame.activity.manchoi.timminmax.ManChoiTimMinMaxActivity;
 import com.example.numberfindinggame.activity.nguoidung.ThongTinNguoiDungActivity;
 import com.example.numberfindinggame.activity.setting.SettingActivity;
 import com.example.numberfindinggame.constant.ActivityType;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.helper.NetworkHelper;
+import com.example.numberfindinggame.repository.BanBeRepository;
+import com.example.numberfindinggame.repository.XemChatRepository;
 import com.example.numberfindinggame.session.NhacNenDongSession;
 import com.example.numberfindinggame.session.SessionManager;
 import com.example.numberfindinggame.manager.SoundManager;
@@ -55,6 +64,10 @@ public class ConfirmDialogMenu {
     private NhacNenDongSession nhacNenDongSession;
     private ExoPlayer exoPlayer2;
     private String activityType = "null";
+
+    private XemChatRepository xemChatRepository;
+    private BanBeRepository banBeRepository;
+    private TextView txtBanBe;
 
     public ConfirmDialogMenu(
             Context context
@@ -117,10 +130,15 @@ public class ConfirmDialogMenu {
     }
 
     private void setEvent() {
+        maNguoiDung = SessionManager.getUserId(context);
+        xemChatRepository = new XemChatRepository();
+        banBeRepository = new BanBeRepository();
+        layTongSoTinNhanChuaXem();
+
         nhacNenDongSession = new NhacNenDongSession(context);
         exoPlayer = new ExoPlayer.Builder(context).build();
         playerView.setPlayer(exoPlayer);
-        maNguoiDung = SessionManager.getUserId(context);
+
         layThongTinNguoiDung();
 
         cardTrangChu.setOnClickListener(v -> {
@@ -128,7 +146,7 @@ public class ConfirmDialogMenu {
         });
 
         cardMap.setOnClickListener(v -> {
-            chuyenManHinh(ManChoiActivity.class);
+            chuyenManHinh(ManChoiTimMinMaxActivity.class);
         });
 
         cardCaiDat.setOnClickListener(v -> {
@@ -191,6 +209,103 @@ public class ConfirmDialogMenu {
             ((Activity) context).finish();
         }
 
+    }
+
+    private void layTongSoTinNhanChuaXem() {
+        xemChatRepository.layTongSoTinNhanChuaXem(
+                maNguoiDung,
+                new XemChatRepository.OnTongSoTinNhanChuaXemListener() {
+
+                    @Override
+                    public void onSuccess(int tongSoLuong) {
+                        demSoLoiMoiKetBan(tongSoLuong);
+                    }
+
+                    @Override
+                    public void onFailure(String loi) {
+
+                        Log.e("XEM_CHAT", loi);
+                    }
+                }
+        );
+    }
+
+    private void demSoLoiMoiKetBan(int tongSoLuongTinNhanChuaXem) {
+        banBeRepository.demSoLoiMoiKetBan(
+                maNguoiDung,
+                new BanBeRepository.OnCountLoiMoiListener() {
+
+                    @Override
+                    public void onResult(int soLuong) {
+                        if (soLuong > 0 || tongSoLuongTinNhanChuaXem > 0) {
+                            capNhatTextBanBe(soLuong, tongSoLuongTinNhanChuaXem);
+                        }
+                    }
+                }
+        );
+    }
+
+    private void capNhatTextBanBe(
+            int soLuongLoiMoi,
+            int tongSoLuongTinNhanChuaXem
+    ) {
+
+        String noiDung = "Bạn bè";
+
+        if (soLuongLoiMoi > 0) {
+            noiDung += " (" + soLuongLoiMoi + ")";
+        }
+
+        if (tongSoLuongTinNhanChuaXem > 0) {
+            noiDung += " (" + tongSoLuongTinNhanChuaXem + ")";
+        }
+
+        SpannableString spannableString =
+                new SpannableString(noiDung);
+
+        // Màu số lời mời kết bạn
+        if (soLuongLoiMoi > 0) {
+
+            int viTriBatDau = noiDung.indexOf("(");
+            int viTriKetThuc = noiDung.indexOf(")") + 1;
+
+            spannableString.setSpan(
+                    new ForegroundColorSpan(Color.parseColor("#FF9800")),
+                    viTriBatDau,
+                    viTriKetThuc,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+
+            spannableString.setSpan(
+                    new StyleSpan(Typeface.BOLD),
+                    viTriBatDau,
+                    viTriKetThuc,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+        }
+
+        // Màu số tin nhắn chưa xem
+        if (tongSoLuongTinNhanChuaXem > 0) {
+
+            int viTriBatDau = noiDung.lastIndexOf("(");
+            int viTriKetThuc = noiDung.length();
+
+            spannableString.setSpan(
+                    new ForegroundColorSpan(Color.parseColor("#2196F3")),
+                    viTriBatDau,
+                    viTriKetThuc,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+
+            spannableString.setSpan(
+                    new StyleSpan(Typeface.BOLD),
+                    viTriBatDau,
+                    viTriKetThuc,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+        }
+
+        txtBanBe.setText(spannableString);
     }
 
     private void layThongTinNguoiDung() {
@@ -348,6 +463,7 @@ public class ConfirmDialogMenu {
         playerView = dialog.findViewById(R.id.playerView);
 
         txtTenNguoiDung = dialog.findViewById(R.id.txtTenNguoiDung);
+        txtBanBe = dialog.findViewById(R.id.txtBanBe);
 
     }
 

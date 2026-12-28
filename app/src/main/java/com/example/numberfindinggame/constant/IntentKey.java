@@ -19,5 +19,7 @@ public class IntentKey {
 
     public static final String MA_BAN_BE = "MA_BAN_BE";
     public static final String MA_PHONG_CHAT = "MA_PHONG_CHAT";
+    public static final String MAN_CHOI = "MAN_CHOI";
+    public static final String SIZE_MAN_CHOI = "SIZE_MAN_CHOI";
 
 }
