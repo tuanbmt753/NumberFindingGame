@@ -54,7 +54,7 @@ public class ManMotActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_man_ba);
 
-        menuManChoiManager = new MenuManChoiManager(this, ManChoiTimMinMaxActivity.class, manChoi, sizeManChoi);
+
         setControl();
         setEvent();
 
@@ -63,6 +63,7 @@ public class ManMotActivity extends AppCompatActivity {
     private void setEvent() {
 
         khoiTao();
+        menuManChoiManager = new MenuManChoiManager(this, ManChoiTimMinMaxActivity.class, manChoi, sizeManChoi);
 
         HieuUngHelper.xuatHienLanLuot(
                 recyclerViewTimSo,

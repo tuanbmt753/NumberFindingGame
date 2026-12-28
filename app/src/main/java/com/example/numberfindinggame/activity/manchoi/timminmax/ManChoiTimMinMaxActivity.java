@@ -95,7 +95,7 @@ public class ManChoiTimMinMaxActivity extends AppCompatActivity {
     }
 
     private void khoiTao() {
-        manChoiList = taoDuLieuMau(14);
+        manChoiList = taoDuLieuMau(20);
         adapter = new ManChoiTimMinMaxAdapter(this, manChoiList, manChoiHienTai);
         recyclerView.setLayoutManager(new GridLayoutManager(this, 4));
         recyclerView.setAdapter(adapter);
