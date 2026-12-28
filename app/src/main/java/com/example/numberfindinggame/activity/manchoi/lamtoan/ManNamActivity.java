@@ -1,0 +1,104 @@
+package com.example.numberfindinggame.activity.manchoi.lamtoan;
+
+import android.os.Bundle;
+import android.widget.TextView;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.numberfindinggame.R;
+import com.example.numberfindinggame.adapter.MangSongAdapter;
+import com.example.numberfindinggame.adapter.lamtoan.MapChoiLamToanAdapter;
+import com.example.numberfindinggame.helper.DocSoHelper;
+import com.example.numberfindinggame.helper.HieuUngHelper;
+import com.example.numberfindinggame.helper.LamToanHelper;
+import com.example.numberfindinggame.manager.MenuManChoiManager;
+import com.example.numberfindinggame.model.LamToan;
+import com.example.numberfindinggame.model.MangSong;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class ManNamActivity extends AppCompatActivity {
+
+    private RecyclerView recyclerViewLamToan;
+    private MapChoiLamToanAdapter mapChoiLamToanAdapter;
+    private List<LamToan> lamToanList = new ArrayList<>();
+
+
+    private RecyclerView rvMang;
+    private List<MangSong> mangSongList = new ArrayList<>();
+    private MangSongAdapter mangSongAdapter;
+
+    private MenuManChoiManager menuManChoiManager;
+
+    private TextView txtManChoi, txtCauHoi;
+    private Integer manChoi = -1;
+    private Integer soPhepTinh = -1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_man_mot_lam_toan);
+
+        menuManChoiManager = new MenuManChoiManager(this, ManChoiLamToanActivity.class);
+
+        setControl();
+        setEvent();
+
+    }
+
+    private void setEvent() {
+        manChoi = 5;
+        soPhepTinh = 4;
+
+        txtManChoi.setText("Màn " + DocSoHelper.docSo(manChoi));
+        txtCauHoi.setText("Hoàn thành các phép tính sau ?");
+
+        khoiTao();
+        HieuUngHelper.xuatHienLanLuot(
+                recyclerViewLamToan,
+                400,
+                100
+        );
+
+    }
+
+    private void khoiTao() {
+        LamToanHelper.taoPhepTinhNgauNhienLonHonKhong(soPhepTinh, lamToanList);
+
+        mapChoiLamToanAdapter = new MapChoiLamToanAdapter(this, lamToanList, manChoi, null);
+        recyclerViewLamToan.setLayoutManager(new GridLayoutManager(this, 1));
+        recyclerViewLamToan.setAdapter(mapChoiLamToanAdapter);
+
+        rvMang.setLayoutManager(
+                new LinearLayoutManager(this,
+                        LinearLayoutManager.HORIZONTAL,
+                        false));
+
+
+        int soMangCon = mapChoiLamToanAdapter.getMangChoi();
+
+        for (int i = 0; i < 5; i++) {
+            mangSongList.add(new MangSong(i < soMangCon));
+        }
+
+        mangSongAdapter = new MangSongAdapter(mangSongList);
+        rvMang.setAdapter(mangSongAdapter);
+
+        mapChoiLamToanAdapter.setMangSongList(mangSongList);
+        mapChoiLamToanAdapter.setMangSongAdapter(mangSongAdapter);
+    }
+
+    private void setControl() {
+        recyclerViewLamToan = findViewById(R.id.recyclerViewLamToan);
+        rvMang = findViewById(R.id.rvMang);
+
+        txtManChoi = findViewById(R.id.txtManChoi);
+        txtCauHoi = findViewById(R.id.txtCauHoi);
+    }
+}

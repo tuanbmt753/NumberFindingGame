@@ -29,7 +29,7 @@ import androidx.media3.ui.PlayerView;
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.BanBe.BanBeActivity;
 import com.example.numberfindinggame.activity.home.TrangChuActivity;
-import com.example.numberfindinggame.activity.manchoi.ManChoiActivity;
+import com.example.numberfindinggame.activity.manchoi.timminmax.ManChoiTimMinMaxActivity;
 import com.example.numberfindinggame.activity.nguoidung.ThongTinNguoiDungActivity;
 import com.example.numberfindinggame.activity.setting.SettingActivity;
 import com.example.numberfindinggame.constant.ActivityType;
@@ -146,7 +146,7 @@ public class ConfirmDialogMenu {
         });
 
         cardMap.setOnClickListener(v -> {
-            chuyenManHinh(ManChoiActivity.class);
+            chuyenManHinh(ManChoiTimMinMaxActivity.class);
         });
 
         cardCaiDat.setOnClickListener(v -> {

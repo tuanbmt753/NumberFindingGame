@@ -1,11 +1,7 @@
-package com.example.numberfindinggame.activity.manchoi;
+package com.example.numberfindinggame.activity.manchoi.timminmax;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -15,42 +11,41 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.home.TrangChuActivity;
 import com.example.numberfindinggame.adapter.MangSongAdapter;
-import com.example.numberfindinggame.adapter.ManMotAdapter;
-import com.example.numberfindinggame.dialog.ConfirmDialog;
-import com.example.numberfindinggame.dialog.ConfirmDialogMenu;
+import com.example.numberfindinggame.adapter.timminmax.MapChoiTimMinMaxAdapter;
+import com.example.numberfindinggame.constant.LoaiTimSo;
+import com.example.numberfindinggame.helper.DocSoHelper;
 import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.manager.MenuManChoiManager;
-import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.model.MangSong;
 import com.example.numberfindinggame.model.TimSo;
-import com.example.numberfindinggame.session.MenuSession;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class ManMotActivity extends AppCompatActivity {
+public class ManBaActivity extends AppCompatActivity {
 
     private RecyclerView recyclerViewTimSo;
-    private ManMotAdapter manMotAdapter;
+    private MapChoiTimMinMaxAdapter mapChoiTimMinMaxAdapter;
     private List<TimSo> timSoList = new ArrayList<>();
-
-
     private RecyclerView rvMang;
     private List<MangSong> mangSongList = new ArrayList<>();
     private MangSongAdapter mangSongAdapter;
-
-    private MenuManChoiManager menuManChoiManager;
+    private Context context;
+    private MenuManChoiManager menuManChoiManager; //Quản lý menu
+    private TextView txtManChoi, txtCauHoi;
+    private Integer soCanTim = -1;
+    private Integer manChoi = -1;
+    private String loaiTimSo = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_man_mot);
+        setContentView(R.layout.activity_man_ba);
 
-        menuManChoiManager = new MenuManChoiManager(this);
+        menuManChoiManager = new MenuManChoiManager(this, ManChoiTimMinMaxActivity.class);
 
         setControl();
         setEvent();
@@ -58,7 +53,22 @@ public class ManMotActivity extends AppCompatActivity {
     }
 
     private void setEvent() {
+        soCanTim = 3;
+        manChoi = 3;
+        loaiTimSo = LoaiTimSo.TIM_MIN;
 
+        String cauHoi = "";
+
+        if (loaiTimSo.equals(LoaiTimSo.TIM_MAX)) {
+            cauHoi = "số lớn nhất";
+        } else if (loaiTimSo.equals(LoaiTimSo.TIM_MIN)) {
+            cauHoi = "số nhỏ nhất";
+        }
+
+        txtManChoi.setText("Màn " + DocSoHelper.docSo(manChoi));
+        txtCauHoi.setText("Tìm " + DocSoHelper.docSo(soCanTim) + " " + cauHoi + " trong các số sau ?");
+
+        context = ManBaActivity.this;
         khoiTao();
         HieuUngHelper.xuatHienLanLuot(
                 recyclerViewTimSo,
@@ -68,11 +78,10 @@ public class ManMotActivity extends AppCompatActivity {
 
     }
 
-
     private void khoiTao() {
         List<Integer> dsSo = new ArrayList<>();
 
-        for (int i = 1; i <= 10; i++) {
+        for (int i = 1; i <= 12; i++) {
             dsSo.add(i);
         }
 
@@ -80,13 +89,13 @@ public class ManMotActivity extends AppCompatActivity {
 
         timSoList.clear();
 
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 12; i++) {
             timSoList.add(new TimSo(dsSo.get(i)));
         }
 
-        manMotAdapter = new ManMotAdapter(this, timSoList);
+        mapChoiTimMinMaxAdapter = new MapChoiTimMinMaxAdapter(this, timSoList, manChoi, soCanTim, ManBonActivity.class, loaiTimSo);
         recyclerViewTimSo.setLayoutManager(new GridLayoutManager(this, 4));
-        recyclerViewTimSo.setAdapter(manMotAdapter);
+        recyclerViewTimSo.setAdapter(mapChoiTimMinMaxAdapter);
 
         rvMang.setLayoutManager(
                 new LinearLayoutManager(this,
@@ -94,7 +103,7 @@ public class ManMotActivity extends AppCompatActivity {
                         false));
 
 
-        int soMangCon = manMotAdapter.getMangChoi();
+        int soMangCon = mapChoiTimMinMaxAdapter.getMangChoi();
 
         for (int i = 0; i < 5; i++) {
             mangSongList.add(new MangSong(i < soMangCon));
@@ -103,12 +112,17 @@ public class ManMotActivity extends AppCompatActivity {
         mangSongAdapter = new MangSongAdapter(mangSongList);
         rvMang.setAdapter(mangSongAdapter);
 
-        manMotAdapter.setMangSongList(mangSongList);
-        manMotAdapter.setMangSongAdapter(mangSongAdapter);
+        mapChoiTimMinMaxAdapter.setMangSongList(mangSongList);
+        mapChoiTimMinMaxAdapter.setMangSongAdapter(mangSongAdapter);
     }
 
     private void setControl() {
         recyclerViewTimSo = findViewById(R.id.recyclerViewTimSo);
         rvMang = findViewById(R.id.rvMang);
+
+        txtManChoi = findViewById(R.id.txtManChoi);
+        txtCauHoi = findViewById(R.id.txtCauHoi);
     }
+
+
 }

@@ -1,8 +1,5 @@
 package com.example.numberfindinggame.activity.BanBe;
 
-import static com.example.numberfindinggame.helper.HinhAnhHelper.chuyenByteSangBitMap;
-import static com.example.numberfindinggame.helper.HinhAnhHelper.chuyenStringSangByte;
-
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -26,29 +23,21 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.home.TrangChuActivity;
-import com.example.numberfindinggame.activity.nguoidung.ThongTinNguoiDungActivity;
 import com.example.numberfindinggame.adapter.BieuCamAdapter;
-import com.example.numberfindinggame.adapter.ManMotAdapter;
 import com.example.numberfindinggame.adapter.TinNhanAdapter;
 import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.constant.LoaiTinNhan;
-import com.example.numberfindinggame.dialog.ConfirmDialog;
 import com.example.numberfindinggame.firebase.FirebaseManager;
 import com.example.numberfindinggame.helper.HinhAnhHelper;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.helper.NetworkHelper;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.model.NguoiDung;
-import com.example.numberfindinggame.model.TimSo;
 import com.example.numberfindinggame.model.TinNhan;
 import com.example.numberfindinggame.repository.NguoiDungRepository;
 import com.example.numberfindinggame.repository.TinNhanRepository;

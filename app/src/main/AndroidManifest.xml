@@ -30,19 +30,65 @@
             android:name=".activity.BanBe.BanBeActivity"
             android:exported="false" />
         <activity
-            android:name=".activity.manchoi.ManMotActivity"
+            android:name=".activity.manchoi.timminmax.ManMotActivity"
             android:exported="false" />
         <activity
-            android:name=".activity.manchoi.ManBaActivity"
+            android:name=".activity.manchoi.timminmax.ManBaActivity"
             android:exported="false" />
         <activity
-            android:name=".activity.manchoi.ManBonActivity"
+            android:name=".activity.manchoi.timminmax.ManBonActivity"
             android:exported="false" />
         <activity
-            android:name=".activity.manchoi.ManHaiActivity"
+            android:name=".activity.manchoi.timminmax.ManNamActivity"
             android:exported="false" />
         <activity
-            android:name=".activity.manchoi.ManChoiActivity"
+            android:name=".activity.manchoi.timminmax.ManSauActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.timminmax.ManBayActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.ChonKieuChoiActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.timminmax.ManHaiActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.timminmax.ManTamActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.timminmax.ManMuoiHaiActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.lamtoan.ManChoiLamToanActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.lamtoan.ManMotActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.lamtoan.ManHaiActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.lamtoan.ManBaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.lamtoan.ManNamActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.lamtoan.ManBonActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.timminmax.ManChinActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.manchoi.timminmax.ManMuoiActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.timminmax.ManMuoiMotActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.timminmax.ManChoiTimMinMaxActivity"
             android:exported="false" />
         <activity
             android:name=".activity.nguoidung.XemAnhDaiDienActivity"

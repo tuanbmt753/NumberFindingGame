@@ -4,7 +4,6 @@ import static com.example.numberfindinggame.helper.HinhAnhHelper.chuyenByteSangB
 import static com.example.numberfindinggame.helper.HinhAnhHelper.chuyenStringSangByte;
 
 import android.content.Intent;
-import android.media.Image;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -14,7 +13,6 @@ import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -23,11 +21,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.home.TrangChuActivity;
-import com.example.numberfindinggame.activity.manchoi.ManChoiActivity;
 import com.example.numberfindinggame.adapter.BanBeAdapter;
-import com.example.numberfindinggame.adapter.LoiMoiKetBanAdapter;
-import com.example.numberfindinggame.dialog.ConfirmDialogMenu;
 import com.example.numberfindinggame.helper.GlitchView;
 import com.example.numberfindinggame.helper.HieuUngGlitchLayout;
 import com.example.numberfindinggame.helper.HieuUngHelper;
@@ -42,7 +36,6 @@ import com.example.numberfindinggame.model.NguoiDung;
 import com.example.numberfindinggame.repository.BanBeRepository;
 import com.example.numberfindinggame.repository.NguoiDungRepository;
 import com.example.numberfindinggame.session.HieuUngSession;
-import com.example.numberfindinggame.session.MenuSession;
 import com.example.numberfindinggame.session.NhacHieuUngNenSession;
 import com.example.numberfindinggame.session.SessionManager;
 import com.example.numberfindinggame.utils.LoadingDialog;

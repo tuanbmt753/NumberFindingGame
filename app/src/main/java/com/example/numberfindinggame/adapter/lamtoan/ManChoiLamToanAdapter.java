@@ -1,4 +1,4 @@
-package com.example.numberfindinggame.adapter;
+package com.example.numberfindinggame.adapter.lamtoan;
 
 import android.app.Activity;
 import android.content.Context;
@@ -12,22 +12,23 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.manchoi.ManBaActivity;
-import com.example.numberfindinggame.activity.manchoi.ManBonActivity;
-import com.example.numberfindinggame.activity.manchoi.ManHaiActivity;
-import com.example.numberfindinggame.activity.manchoi.ManMotActivity;
+import com.example.numberfindinggame.activity.manchoi.lamtoan.ManBaActivity;
+import com.example.numberfindinggame.activity.manchoi.lamtoan.ManBonActivity;
+import com.example.numberfindinggame.activity.manchoi.lamtoan.ManHaiActivity;
+import com.example.numberfindinggame.activity.manchoi.lamtoan.ManMotActivity;
+import com.example.numberfindinggame.activity.manchoi.lamtoan.ManNamActivity;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.model.ManChoi;
 
 import java.util.List;
 
-public class ManChoiAdapter extends RecyclerView.Adapter<ManChoiAdapter.ViewHolder> {
+public class ManChoiLamToanAdapter extends RecyclerView.Adapter<ManChoiLamToanAdapter.ViewHolder> {
 
     private Context context;
     private List<ManChoi> manChoiList;
     private int manHienTai;
 
-    public ManChoiAdapter(Context context, List<ManChoi> manChoiList, int manHienTai) {
+    public ManChoiLamToanAdapter(Context context, List<ManChoi> manChoiList, int manHienTai) {
         this.context = context;
         this.manChoiList = manChoiList;
         this.manHienTai = manHienTai;
@@ -82,33 +83,24 @@ public class ManChoiAdapter extends RecyclerView.Adapter<ManChoiAdapter.ViewHold
     private void chonManChoi(ViewHolder holder) {
 
         if ("1".equals(holder.tvManChoi.getText().toString())) {
-            Intent intent = new Intent(context, ManMotActivity.class);
-            SoundManager.playButton(context);
-            context.startActivity(intent);
-            ((Activity) context).finish();
+            chuyenManHinh(ManMotActivity.class);
+        } else if ("2".equals(holder.tvManChoi.getText().toString())) {
+            chuyenManHinh(ManHaiActivity.class);
+        } else if ("3".equals(holder.tvManChoi.getText().toString())) {
+            chuyenManHinh(ManBaActivity.class);
+        } else if ("4".equals(holder.tvManChoi.getText().toString())) {
+            chuyenManHinh(ManBonActivity.class);
+        } else if ("5".equals(holder.tvManChoi.getText().toString())) {
+            chuyenManHinh(ManNamActivity.class);
         }
 
-        if ("2".equals(holder.tvManChoi.getText().toString())) {
-            Intent intent = new Intent(context, ManHaiActivity.class);
-            SoundManager.playButton(context);
-            context.startActivity(intent);
-            ((Activity) context).finish();
-        }
+    }
 
-        if ("3".equals(holder.tvManChoi.getText().toString())) {
-            Intent intent = new Intent(context, ManBaActivity.class);
-            SoundManager.playButton(context);
-            context.startActivity(intent);
-            ((Activity) context).finish();
-        }
-
-        if ("4".equals(holder.tvManChoi.getText().toString())) {
-            Intent intent = new Intent(context, ManBonActivity.class);
-            SoundManager.playButton(context);
-            context.startActivity(intent);
-            ((Activity) context).finish();
-        }
-
+    private void chuyenManHinh(Class<?> dichDen) {
+        Intent intent = new Intent(context, dichDen);
+        SoundManager.playButton(context);
+        context.startActivity(intent);
+        ((Activity) context).finish();
     }
 
 

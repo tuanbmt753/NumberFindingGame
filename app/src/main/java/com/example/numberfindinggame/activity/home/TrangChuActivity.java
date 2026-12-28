@@ -7,8 +7,6 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
@@ -24,7 +22,7 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.BanBe.BanBeActivity;
-import com.example.numberfindinggame.activity.manchoi.ManChoiActivity;
+import com.example.numberfindinggame.activity.manchoi.ChonKieuChoiActivity;
 import com.example.numberfindinggame.activity.nguoidung.ThongTinNguoiDungActivity;
 import com.example.numberfindinggame.activity.setting.SettingActivity;
 import com.example.numberfindinggame.callback.CaiDatCallback;
@@ -33,13 +31,11 @@ import com.example.numberfindinggame.dialog.ConfirmDialog;
 import com.example.numberfindinggame.helper.DeviceHelper;
 import com.example.numberfindinggame.helper.GlitchView;
 import com.example.numberfindinggame.helper.HieuUngGlitchLayout;
-import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.manager.HieuUngLogoManager;
 import com.example.numberfindinggame.manager.MusicManager;
 import com.example.numberfindinggame.helper.NetworkHelper;
 import com.example.numberfindinggame.repository.BanBeRepository;
-import com.example.numberfindinggame.repository.TinNhanRepository;
 import com.example.numberfindinggame.repository.XemChatRepository;
 import com.example.numberfindinggame.session.HieuUngSession;
 import com.example.numberfindinggame.session.NhacHieuUngNenSession;
@@ -222,7 +218,7 @@ public class TrangChuActivity extends AppCompatActivity {
             public void onClick(View view) {
                 Intent intent = new Intent(
                         TrangChuActivity.this,
-                        ManChoiActivity.class
+                        ChonKieuChoiActivity.class
                 );
 
                 SoundManager.playButton(TrangChuActivity.this);

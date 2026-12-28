@@ -15,4 +15,5 @@ public class ActivityType {
     public static final String THEM_BAN_BE = "THEM_BAN_BE";
 
     public static final String TRANG_CHU = "TRANG_CHU";
+    public static final String CHON_KIEU_CHOI = "CHON_KIEU_CHOI";
 }

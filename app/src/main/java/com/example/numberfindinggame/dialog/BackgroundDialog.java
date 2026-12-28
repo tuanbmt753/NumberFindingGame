@@ -6,6 +6,7 @@ import android.graphics.Rect;
 import android.net.Uri;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
@@ -70,6 +71,9 @@ public class BackgroundDialog {
     private boolean dangPhatPlayer2 = false;
     private ExoPlayer exoPlayer3;
 
+    private float viTriChamX;
+    private float viTriChamY;
+
     public BackgroundDialog(
             Context context,
             ExoPlayer exoPlayer3,
@@ -91,6 +95,7 @@ public class BackgroundDialog {
     }
 
     private void setEvent() {
+
         layoutPlayerView.setVisibility(View.GONE);
         nhacNenDongSession = new NhacNenDongSession(context);
         danhSachHinhNenDong = new DanhSachHinhNenDong();
@@ -106,8 +111,9 @@ public class BackgroundDialog {
         exoPlayer2 = new ExoPlayer.Builder(context).build();
         playerView2.setPlayer(exoPlayer2);
 
-
+        khoiTaoKeoManHinhNho();
         khoiTao();
+
 
         BackgroundItem backgroundItem = danhSachHinhNenDong.getDsBackgroundItem().get(0);
         phatVideoNen(backgroundItem.getResId());
@@ -418,6 +424,48 @@ public class BackgroundDialog {
         exoPlayer.play();
 
         dangPhatPlayer2 = false;
+    }
+
+
+    private void khoiTaoKeoManHinhNho() {
+        layoutPlayerView.setOnTouchListener((view, event) -> {
+
+            switch (event.getAction()) {
+
+                case MotionEvent.ACTION_DOWN:
+
+                    viTriChamX = event.getRawX() - view.getX();
+                    viTriChamY = event.getRawY() - view.getY();
+
+                    return true;
+
+                case MotionEvent.ACTION_MOVE:
+
+                    float x = event.getRawX() - viTriChamX;
+                    float y = event.getRawY() - viTriChamY;
+
+                    // Giới hạn theo kích thước màn hình
+                    float maxX = ((View) view.getParent()).getWidth()
+                            - view.getWidth();
+
+                    float maxY = ((View) view.getParent()).getHeight()
+                            - view.getHeight();
+
+                    x = Math.max(0, Math.min(x, maxX));
+                    y = Math.max(0, Math.min(y, maxY));
+
+                    view.setX(x);
+                    view.setY(y);
+
+                    return true;
+
+                case MotionEvent.ACTION_UP:
+
+                    return true;
+            }
+
+            return true;
+        });
     }
 
 

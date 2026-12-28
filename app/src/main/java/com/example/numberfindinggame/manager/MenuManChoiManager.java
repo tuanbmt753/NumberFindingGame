@@ -10,7 +10,6 @@ import android.widget.TextView;
 
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.home.TrangChuActivity;
-import com.example.numberfindinggame.activity.manchoi.ManChoiActivity;
 import com.example.numberfindinggame.dialog.ConfirmDialog;
 import com.example.numberfindinggame.dialog.ConfirmDialogMenu;
 import com.example.numberfindinggame.session.MenuSession;
@@ -30,9 +29,11 @@ public class MenuManChoiManager {
     private LinearLayout linearLayoutChoiLai;
 
     private MenuSession menuSession;
+    private Class<?> dichDen;
 
-    public MenuManChoiManager(Activity activity) {
+    public MenuManChoiManager(Activity activity, Class<?> dichDen) {
         this.activity = activity;
+        this.dichDen = dichDen;
 
         setControl();
         setEvent();
@@ -62,7 +63,7 @@ public class MenuManChoiManager {
         // Nút Thoát
         txtThoat.setOnClickListener(view -> {
             SoundManager.playButton(activity);
-            chuyenManHinh(ManChoiActivity.class);
+            chuyenManHinh(dichDen);
         });
 
         // Nút Menu
