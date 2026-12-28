@@ -101,7 +101,24 @@ public class ManMotActivity extends AppCompatActivity {
             soPhepTinh = 4;
             taoPhepTinhNgauNhien = 2;
 
+        } else if (manChoi == 6) {
+            soPhepTinh = 5;
+            taoPhepTinhNgauNhien = 1;
+
+        } else if (manChoi == 7) {
+            soPhepTinh = 5;
+            taoPhepTinhNgauNhien = 2;
+
+        } else if (manChoi == 8) {
+            soPhepTinh = 6;
+            taoPhepTinhNgauNhien = 1;
+
+        } else if (manChoi == 9) {
+            soPhepTinh = 6;
+            taoPhepTinhNgauNhien = 2;
+
         }
+
 
         if (taoPhepTinhNgauNhien == 1) {
             LamToanHelper.taoPhepTinhNgauNhienKetQuaTuMotDenChin(soPhepTinh, lamToanList);

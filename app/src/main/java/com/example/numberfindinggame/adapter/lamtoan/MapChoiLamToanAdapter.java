@@ -193,8 +193,9 @@ public class MapChoiLamToanAdapter extends RecyclerView.Adapter<MapChoiLamToanAd
             public void onChoiLai() {
                 SoundManager.playButton(context);
                 Intent intent = new Intent(context, context.getClass());
+
                 intent.putExtra(IntentKey.MAN_CHOI, manChoi);
-                intent.putExtra(IntentKey.SIZE_MAN_CHOI, getItemCount());
+                intent.putExtra(IntentKey.SIZE_MAN_CHOI, sizeManChoi);
 
                 context.startActivity(intent);
                 ((Activity) context).finish();
@@ -206,7 +207,7 @@ public class MapChoiLamToanAdapter extends RecyclerView.Adapter<MapChoiLamToanAd
                 if (dichDen != null) {
                     Intent intent = new Intent(context, dichDen);
                     intent.putExtra(IntentKey.MAN_CHOI, manChoi + 1);
-                    intent.putExtra(IntentKey.SIZE_MAN_CHOI, getItemCount());
+                    intent.putExtra(IntentKey.SIZE_MAN_CHOI, sizeManChoi);
 
                     context.startActivity(intent);
                     ((Activity) context).finish();

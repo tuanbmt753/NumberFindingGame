@@ -87,6 +87,7 @@ public class ManChoiLamToanAdapter extends RecyclerView.Adapter<ManChoiLamToanAd
 
         intent.putExtra(IntentKey.MAN_CHOI, position);
         intent.putExtra(IntentKey.SIZE_MAN_CHOI, getItemCount());
+
         context.startActivity(intent);
         ((Activity) context).finish();
     }

@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.manchoi.timminmax.ManChoiTimMinMaxActivity;
 import com.example.numberfindinggame.adapter.MangSongAdapter;
+import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.constant.LoaiKieuChoi;
 import com.example.numberfindinggame.constant.LoaiTimSo;
 import com.example.numberfindinggame.dialog.ConfirmDialogManChoi;
@@ -50,8 +51,9 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
     private Integer soCanTim = 0;
 
     private String loaiTimSo;
+    private Integer sizeManChoi = -1;
 
-    public MapChoiTimMinMaxAdapter(Context context, List<TimSo> timSoList, Integer manChoi, Integer soCanTim, Class<?> dichDen, String loaiTimSo) {
+    public MapChoiTimMinMaxAdapter(Context context, List<TimSo> timSoList, Integer manChoi, Integer soCanTim, Class<?> dichDen, String loaiTimSo, Integer sizeManChoi) {
         this.context = context;
         this.timSoList = timSoList;
         mangChoi = 5;
@@ -59,6 +61,7 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
         this.manChoi = manChoi;
         this.soCanTim = soCanTim;
         this.loaiTimSo = loaiTimSo;
+        this.sizeManChoi = sizeManChoi;
 
         maNguoiDung = SessionManager.getUserId(context);
 
@@ -173,7 +176,11 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
                                         int hanhDong = 2;
 
                                         if (dichDen != null) {
-                                            hanhDong = 3;
+                                            if (sizeManChoi == manChoi) {
+                                                hanhDong = 2;
+                                            } else {
+                                                hanhDong = 3;
+                                            }
                                         }
                                         // Đã lưu hoặc tiến trình cũ đã cao hơn
                                         menuKetThuc(context, "✔\uFE0F Thành công", "\uD83C\uDF89 Bạn đã hoàn thành màn chơi hiện tại?", hanhDong);
@@ -223,6 +230,10 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
             public void onChoiLai() {
                 SoundManager.playButton(context);
                 Intent intent = new Intent(context, context.getClass());
+
+                intent.putExtra(IntentKey.MAN_CHOI, manChoi);
+                intent.putExtra(IntentKey.SIZE_MAN_CHOI, sizeManChoi);
+
                 context.startActivity(intent);
                 ((Activity) context).finish();
             }
@@ -232,6 +243,10 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
                 SoundManager.playButton(context);
                 if (dichDen != null) {
                     Intent intent = new Intent(context, dichDen);
+
+                    intent.putExtra(IntentKey.MAN_CHOI, manChoi + 1);
+                    intent.putExtra(IntentKey.SIZE_MAN_CHOI, sizeManChoi);
+
                     context.startActivity(intent);
                     ((Activity) context).finish();
                 }
