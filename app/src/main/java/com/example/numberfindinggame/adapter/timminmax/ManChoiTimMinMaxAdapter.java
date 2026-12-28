@@ -1,4 +1,4 @@
-package com.example.numberfindinggame.adapter;
+package com.example.numberfindinggame.adapter.timminmax;
 
 import android.app.Activity;
 import android.content.Context;
@@ -12,22 +12,20 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.manchoi.ManBaActivity;
-import com.example.numberfindinggame.activity.manchoi.ManBonActivity;
-import com.example.numberfindinggame.activity.manchoi.ManHaiActivity;
-import com.example.numberfindinggame.activity.manchoi.ManMotActivity;
+import com.example.numberfindinggame.activity.manchoi.timminmax.ManMotActivity;
+import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.model.ManChoi;
 
 import java.util.List;
 
-public class ManChoiAdapter extends RecyclerView.Adapter<ManChoiAdapter.ViewHolder> {
+public class ManChoiTimMinMaxAdapter extends RecyclerView.Adapter<ManChoiTimMinMaxAdapter.ViewHolder> {
 
     private Context context;
     private List<ManChoi> manChoiList;
     private int manHienTai;
 
-    public ManChoiAdapter(Context context, List<ManChoi> manChoiList, int manHienTai) {
+    public ManChoiTimMinMaxAdapter(Context context, List<ManChoi> manChoiList, int manHienTai) {
         this.context = context;
         this.manChoiList = manChoiList;
         this.manHienTai = manHienTai;
@@ -64,7 +62,7 @@ public class ManChoiAdapter extends RecyclerView.Adapter<ManChoiAdapter.ViewHold
         holder.tvManChoi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                chonManChoi(holder);
+                chonManChoi(holder, position);
             }
         });
 
@@ -79,36 +77,20 @@ public class ManChoiAdapter extends RecyclerView.Adapter<ManChoiAdapter.ViewHold
 
     }
 
-    private void chonManChoi(ViewHolder holder) {
+    private void chonManChoi(ViewHolder holder, Integer position) {
+        chuyenManHinh(ManMotActivity.class, position);
+    }
 
-        if ("1".equals(holder.tvManChoi.getText().toString())) {
-            Intent intent = new Intent(context, ManMotActivity.class);
-            SoundManager.playButton(context);
-            context.startActivity(intent);
-            ((Activity) context).finish();
-        }
+    private void chuyenManHinh(Class<?> dichDen, Integer position) {
+        Intent intent = new Intent(context, dichDen);
+        SoundManager.playButton(context);
 
-        if ("2".equals(holder.tvManChoi.getText().toString())) {
-            Intent intent = new Intent(context, ManHaiActivity.class);
-            SoundManager.playButton(context);
-            context.startActivity(intent);
-            ((Activity) context).finish();
-        }
+        intent.putExtra(IntentKey.MAN_CHOI, position + 1);
+        intent.putExtra(IntentKey.SIZE_MAN_CHOI, getItemCount());
 
-        if ("3".equals(holder.tvManChoi.getText().toString())) {
-            Intent intent = new Intent(context, ManBaActivity.class);
-            SoundManager.playButton(context);
-            context.startActivity(intent);
-            ((Activity) context).finish();
-        }
 
-        if ("4".equals(holder.tvManChoi.getText().toString())) {
-            Intent intent = new Intent(context, ManBonActivity.class);
-            SoundManager.playButton(context);
-            context.startActivity(intent);
-            ((Activity) context).finish();
-        }
-
+        context.startActivity(intent);
+        ((Activity) context).finish();
     }
 
 

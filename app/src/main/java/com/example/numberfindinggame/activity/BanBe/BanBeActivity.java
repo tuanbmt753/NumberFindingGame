@@ -4,7 +4,6 @@ import static com.example.numberfindinggame.helper.HinhAnhHelper.chuyenByteSangB
 import static com.example.numberfindinggame.helper.HinhAnhHelper.chuyenStringSangByte;
 
 import android.content.Intent;
-import android.media.Image;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -14,7 +13,6 @@ import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -23,17 +21,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.home.TrangChuActivity;
-import com.example.numberfindinggame.activity.manchoi.ManChoiActivity;
 import com.example.numberfindinggame.adapter.BanBeAdapter;
-import com.example.numberfindinggame.adapter.LoiMoiKetBanAdapter;
-import com.example.numberfindinggame.dialog.ConfirmDialogMenu;
 import com.example.numberfindinggame.helper.GlitchView;
 import com.example.numberfindinggame.helper.HieuUngGlitchLayout;
 import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.helper.ListViewHelper;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.helper.NetworkHelper;
+import com.example.numberfindinggame.manager.MenuManager;
 import com.example.numberfindinggame.manager.MusicManager;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.model.BanBe;
@@ -41,7 +36,6 @@ import com.example.numberfindinggame.model.NguoiDung;
 import com.example.numberfindinggame.repository.BanBeRepository;
 import com.example.numberfindinggame.repository.NguoiDungRepository;
 import com.example.numberfindinggame.session.HieuUngSession;
-import com.example.numberfindinggame.session.MenuSession;
 import com.example.numberfindinggame.session.NhacHieuUngNenSession;
 import com.example.numberfindinggame.session.SessionManager;
 import com.example.numberfindinggame.utils.LoadingDialog;
@@ -54,12 +48,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class BanBeActivity extends AppCompatActivity {
 
     private NguoiDungRepository nguoiDungRepository = new NguoiDungRepository();
-    private TextView txtMenu, txtTrangChu, txtThoat, txtMoRongMenu;
+
 
     private String maNguoiDung;
 
-    private MenuSession menuSession;
-    private LinearLayout layoutMenu;
 
     private ImageView imgLogo;
     private HieuUngGlitchLayout layoutGlitch;
@@ -84,6 +76,7 @@ public class BanBeActivity extends AppCompatActivity {
     private Integer soLoiMoiKetBan = 0;
     private TextView txtLoiMoi;
 
+    private MenuManager menuManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,6 +84,7 @@ public class BanBeActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main_ban_be);
 
+        menuManager = new MenuManager(this);
 
         setControl();
         setEvent();
@@ -125,66 +119,12 @@ public class BanBeActivity extends AppCompatActivity {
         }
 
 
-        menuSession = new MenuSession(this);
         maNguoiDung = SessionManager.getUserId(BanBeActivity.this);
         layThongTinNguoiDung(maNguoiDung);
         demSoLoiMoiKetBan();
 
         khoiTao();
 
-        txtMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(BanBeActivity.this);
-
-                new ConfirmDialogMenu(BanBeActivity.this).show();
-            }
-        });
-
-        txtTrangChu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(BanBeActivity.this);
-
-                Intent intent = new Intent(BanBeActivity.this, TrangChuActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-
-        txtThoat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                SoundManager.playButton(BanBeActivity.this);
-
-                Intent intent = new Intent(BanBeActivity.this, TrangChuActivity.class);
-                startActivity(intent);
-                finish();
-            }
-        });
-
-        if (menuSession.isMenuMo()) {
-            layoutMenu.setVisibility(View.VISIBLE);
-            txtMoRongMenu.setText("➖");
-        } else {
-            layoutMenu.setVisibility(View.GONE);
-            txtMoRongMenu.setText("➕");
-        }
-
-        txtMoRongMenu.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (!menuSession.isMenuMo()) {
-                    layoutMenu.setVisibility(View.VISIBLE);
-                    menuSession.setMenuMo(true);
-                    txtMoRongMenu.setText("➖");
-                } else {
-                    layoutMenu.setVisibility(View.GONE);
-                    menuSession.setMenuMo(false);
-                    txtMoRongMenu.setText("➕");
-                }
-            }
-        });
 
         cardThemBanBe.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -476,12 +416,7 @@ public class BanBeActivity extends AppCompatActivity {
 
         layoutLogo = findViewById(R.id.layoutLogo);
         layoutGlitch = findViewById(R.id.layoutGlitch);
-        layoutMenu = findViewById(R.id.layoutMenu);
 
-        txtMenu = findViewById(R.id.txtMenu);
-        txtTrangChu = findViewById(R.id.txtTrangChu);
-        txtThoat = findViewById(R.id.txtThoat);
-        txtMoRongMenu = findViewById(R.id.txtMoRongMenu);
 
         viewNhieu = findViewById(R.id.viewNhieu);
 

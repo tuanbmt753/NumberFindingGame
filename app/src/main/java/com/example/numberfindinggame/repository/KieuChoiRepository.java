@@ -1,0 +1,168 @@
+
+package com.example.numberfindinggame.repository;
+
+import com.example.numberfindinggame.constant.LoaiKieuChoi;
+import com.example.numberfindinggame.firebase.FirebaseManager;
+import com.example.numberfindinggame.model.KieuChoi;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.ValueEventListener;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class KieuChoiRepository {
+
+    public interface OnKieuChoiListener {
+        void onSuccess();
+
+        void onFailure(String loi);
+    }
+
+    public void luuKieuChoi(
+            String maNguoiDung,
+            String loaiKieuChoi,
+            int manChoi,
+            OnKieuChoiListener listener
+    ) {
+
+        if (maNguoiDung == null || maNguoiDung.trim().isEmpty()) {
+            listener.onFailure("Mã người dùng không hợp lệ");
+            return;
+        }
+
+        if (manChoi < 0) {
+            listener.onFailure("Màn chơi không hợp lệ");
+            return;
+        }
+
+        String tenTruong;
+
+        switch (loaiKieuChoi) {
+
+            case LoaiKieuChoi.TIM_MIN_MAX:
+                tenTruong = "timMinMax";
+                break;
+
+            case LoaiKieuChoi.LAM_TOAN:
+                tenTruong = "lamToan";
+                break;
+
+            default:
+                listener.onFailure("Loại kiểu chơi không hợp lệ");
+                return;
+        }
+
+        DatabaseReference ref = FirebaseManager.kieuChoi()
+                .child(maNguoiDung);
+
+        ref.addListenerForSingleValueEvent(new ValueEventListener() {
+
+            @Override
+            public void onDataChange(DataSnapshot snapshot) {
+
+                Integer manChoiCu = snapshot.child(tenTruong)
+                        .getValue(Integer.class);
+
+                // Nếu màn chơi mới không cao hơn thì không cập nhật
+                if (manChoiCu != null && manChoi <= manChoiCu) {
+                    listener.onSuccess();
+                    return;
+                }
+
+                long thoiGian = System.currentTimeMillis();
+
+                Map<String, Object> duLieu = new HashMap<>();
+
+                duLieu.put("maNguoiDung", maNguoiDung);
+                duLieu.put(tenTruong, manChoi);
+                duLieu.put("ngayCapNhat", thoiGian);
+
+                if (!snapshot.exists()) {
+                    duLieu.put("ngayTao", thoiGian);
+                }
+
+                ref.updateChildren(duLieu)
+                        .addOnSuccessListener(unused ->
+                                listener.onSuccess()
+                        )
+                        .addOnFailureListener(e ->
+                                listener.onFailure(e.getMessage())
+                        );
+            }
+
+            @Override
+            public void onCancelled(DatabaseError error) {
+                listener.onFailure(error.getMessage());
+            }
+        });
+    }
+
+    public void xoaKieuChoi(
+            String maNguoiDung,
+            OnKieuChoiListener listener
+    ) {
+
+        if (maNguoiDung == null || maNguoiDung.trim().isEmpty()) {
+            listener.onFailure("Mã người dùng không hợp lệ");
+            return;
+        }
+
+        FirebaseManager.kieuChoi()
+                .child(maNguoiDung)
+                .removeValue()
+                .addOnSuccessListener(unused ->
+                        listener.onSuccess()
+                )
+                .addOnFailureListener(e ->
+                        listener.onFailure(e.getMessage())
+                );
+    }
+
+    public void layKieuChoi(
+            String maNguoiDung,
+            OnGetKieuChoiListener listener
+    ) {
+
+        if (maNguoiDung == null || maNguoiDung.trim().isEmpty()) {
+            listener.onFailure("Mã người dùng không hợp lệ");
+            return;
+        }
+
+        FirebaseManager.kieuChoi()
+                .child(maNguoiDung)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+
+                    @Override
+                    public void onDataChange(DataSnapshot snapshot) {
+
+                        if (!snapshot.exists()) {
+                            listener.onSuccess(null);
+                            return;
+                        }
+
+                        KieuChoi kieuChoi = snapshot.getValue(KieuChoi.class);
+
+                        if (kieuChoi == null) {
+                            listener.onSuccess(null);
+                            return;
+                        }
+
+                        listener.onSuccess(kieuChoi);
+                    }
+
+                    @Override
+                    public void onCancelled(DatabaseError error) {
+                        listener.onFailure(error.getMessage());
+                    }
+                });
+    }
+
+
+    public interface OnGetKieuChoiListener {
+        void onSuccess(KieuChoi kieuChoi);
+
+        void onFailure(String loi);
+    }
+}

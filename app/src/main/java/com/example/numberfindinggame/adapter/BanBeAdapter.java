@@ -37,6 +37,7 @@ import com.example.numberfindinggame.repository.BanBeRepository;
 import com.example.numberfindinggame.repository.NguoiDungRepository;
 import com.example.numberfindinggame.repository.ThanhVienPhongChatRepository;
 import com.example.numberfindinggame.repository.TinNhanRepository;
+import com.example.numberfindinggame.repository.XemChatRepository;
 import com.example.numberfindinggame.session.SessionManager;
 import com.example.numberfindinggame.utils.LoadingDialog;
 import com.google.android.material.card.MaterialCardView;
@@ -55,6 +56,7 @@ public class BanBeAdapter
     private ThanhVienPhongChatRepository thanhVienPhongChatRepository;
 
     private TinNhanRepository tinNhanRepository;
+    private XemChatRepository xemChatRepository;
 
     public BanBeAdapter(
             Context context,
@@ -71,6 +73,7 @@ public class BanBeAdapter
         this.maNguoiDung = SessionManager.getUserId(context);
         thanhVienPhongChatRepository = new ThanhVienPhongChatRepository();
         tinNhanRepository = new TinNhanRepository();
+        xemChatRepository = new XemChatRepository();
 
     }
 
@@ -97,6 +100,7 @@ public class BanBeAdapter
         ImageView imgAvatar = convertView.findViewById(R.id.imgAvatar);
         TextView txtTenNguoiDung = convertView.findViewById(R.id.txtTenNguoiDung);
         TextView txtTrangThai = convertView.findViewById(R.id.txtTrangThai);
+        TextView txtSoLuongChuaXem = convertView.findViewById(R.id.txtSoLuongChuaXem);
 
         MaterialCardView cardXoaBanBe = convertView.findViewById(R.id.cardXoaBanBe);
         MaterialCardView cardBanBe = convertView.findViewById(R.id.cardBanBe);
@@ -209,6 +213,12 @@ public class BanBeAdapter
         }
         NguoiDung finalNguoiDung = nguoiDung;
 
+        List<String> maNguoiDungList = new ArrayList<>();
+        maNguoiDungList.add(maNguoiDung); //Ma nguoi dung
+        maNguoiDungList.add(finalNguoiDung.getMaNguoiDung()); //Ma ban be
+
+        timPhongChat(maNguoiDungList, txtSoLuongChuaXem);
+
         cardXoaBanBe.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -223,10 +233,6 @@ public class BanBeAdapter
                             public void onYes() {
                                 SoundManager.playButton(context);
                                 xoaLoiMoi(banBe);
-
-                                List<String> maNguoiDungList = new ArrayList<>();
-                                maNguoiDungList.add(maNguoiDung); //Ma nguoi dung
-                                maNguoiDungList.add(finalNguoiDung.getMaNguoiDung()); //Ma ban be
 
                                 timHoacTaoPhongChat(maNguoiDungList, true);
 
@@ -261,10 +267,6 @@ public class BanBeAdapter
             public void onClick(View view) {
                 SoundManager.playButton(context);
 
-                List<String> maNguoiDungList = new ArrayList<>();
-                maNguoiDungList.add(maNguoiDung); //Ma nguoi dung
-                maNguoiDungList.add(finalNguoiDung.getMaNguoiDung()); //Ma ban be
-
                 timHoacTaoPhongChat(maNguoiDungList);
 
             }
@@ -292,7 +294,7 @@ public class BanBeAdapter
                         System.out.println(
                                 "Mã phòng chat: " + maPhongChat
                         );
-
+                        xoaXemChat(maPhongChat);
                         Intent intent = new Intent(context, TinNhanActivity.class);
 
                         intent.putExtra(IntentKey.MA_PHONG_CHAT, maPhongChat);
@@ -301,6 +303,8 @@ public class BanBeAdapter
 
                         context.startActivity(intent);
                         ((Activity) context).finish();
+
+
                     }
 
                     @Override
@@ -308,6 +312,86 @@ public class BanBeAdapter
                         System.out.println(
                                 "Lỗi phòng chat: " + loi
                         );
+                    }
+                }
+        );
+    }
+
+
+    private void timPhongChat(List<String> maNguoiDungList, TextView txtSoLuongChuaXem) {
+        thanhVienPhongChatRepository.timHoacTaoPhongChat(
+                maNguoiDungList,
+                LoaiPhongChat.FRIEND,
+                new ThanhVienPhongChatRepository
+                        .OnTimHoacTaoPhongChatListener() {
+
+                    @Override
+                    public void onSuccess(String maPhongChat) {
+                        // Đã tìm thấy phòng cũ hoặc tạo phòng mới thành công.
+                        // Dùng maPhongChat để tải tin nhắn hoặc gửi tin nhắn.
+
+                        System.out.println(
+                                "Mã phòng chat: " + maPhongChat
+                        );
+
+                        laySoLuongTinNhanChuaXem(maPhongChat, txtSoLuongChuaXem);
+
+                    }
+
+                    @Override
+                    public void onFailure(String loi) {
+                        System.out.println(
+                                "Lỗi phòng chat: " + loi
+                        );
+                    }
+                }
+        );
+    }
+
+    private void laySoLuongTinNhanChuaXem(String maPhongChat, TextView txtSoLuongChuaXem) {
+        xemChatRepository.laySoLuongTinNhanChuaXem(
+                maPhongChat,
+                maNguoiDung,
+                new XemChatRepository.OnSoLuongChuaXemListener() {
+
+                    @Override
+                    public void onSuccess(int soLuong) {
+
+                        // Nhận số lượng tin nhắn chưa xem
+                        txtSoLuongChuaXem.setText(
+                                String.valueOf(soLuong)
+                        );
+
+                        if (soLuong <= 0) {
+                            txtSoLuongChuaXem.setVisibility(View.GONE);
+                        } else {
+                            txtSoLuongChuaXem.setVisibility(View.VISIBLE);
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(String loi) {
+                        // Xử lý lỗi
+
+                    }
+                }
+        );
+    }
+
+    private void xoaXemChat(String maPhongChat) {
+        xemChatRepository.xoaXemChat(
+                maNguoiDung,
+                maPhongChat,
+                new XemChatRepository.OnXemChatListener() {
+
+                    @Override
+                    public void onSuccess() {
+                        // Đã xóa dữ liệu xem chat
+                    }
+
+                    @Override
+                    public void onFailure(String loi) {
+                        // Xử lý lỗi
                     }
                 }
         );

@@ -30,19 +30,22 @@
             android:name=".activity.BanBe.BanBeActivity"
             android:exported="false" />
         <activity
-            android:name=".activity.manchoi.ManMotActivity"
+            android:name=".activity.manchoi.timminmax.ManMotActivity"
             android:exported="false" />
         <activity
-            android:name=".activity.manchoi.ManBaActivity"
+            android:name=".activity.manchoi.ChonKieuChoiActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.manchoi.lamtoan.ManChoiLamToanActivity"
             android:exported="false" />
         <activity
-            android:name=".activity.manchoi.ManBonActivity"
+            android:name=".activity.manchoi.lamtoan.ManMotActivity"
             android:exported="false" />
+
+
         <activity
-            android:name=".activity.manchoi.ManHaiActivity"
-            android:exported="false" />
-        <activity
-            android:name=".activity.manchoi.ManChoiActivity"
+            android:name=".activity.manchoi.timminmax.ManChoiTimMinMaxActivity"
             android:exported="false" />
         <activity
             android:name=".activity.nguoidung.XemAnhDaiDienActivity"

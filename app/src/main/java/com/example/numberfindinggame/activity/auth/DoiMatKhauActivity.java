@@ -24,6 +24,7 @@ import com.example.numberfindinggame.helper.HieuUngGlitchLayout;
 import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.helper.NetworkHelper;
+import com.example.numberfindinggame.manager.HieuUngLogoManager;
 import com.example.numberfindinggame.manager.MusicManager;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.repository.NguoiDungRepository;
@@ -50,10 +51,8 @@ public class DoiMatKhauActivity extends AppCompatActivity {
     private ConstraintLayout layoutLogo;
     private GlitchView viewNhieu;
 
-    private HieuUngSession hieuUngSession;
-    private Integer hieuUng = 4;
-    private Handler handler = new Handler(Looper.getMainLooper());
     private NhacHieuUngNenSession nhacHieuUngNenSession;
+    private HieuUngLogoManager hieuUngLogoManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -74,25 +73,15 @@ public class DoiMatKhauActivity extends AppCompatActivity {
         //Khởi tạo nhạc hiệu ứng 1 lần
         SoundManager.init(this);
 
-        hieuUngSession = new HieuUngSession(this);
-        // Nếu lần đầu tiên chưa có dữ liệu
-        if (!hieuUngSession.isHieuUngExists()) {
+        // Khởi tạo hiệu ứng logo
+        hieuUngLogoManager = new HieuUngLogoManager(
+                this,
+                layoutLogo,
+                layoutGlitch,
+                viewNhieu
+        );
 
-            hieuUng = 4;
-
-            // Lưu mặc định hiệu ứng 4
-            hieuUngSession.setHieuUng(hieuUng);
-
-        }
-        hieuUng = hieuUngSession.getHieuUng();
-        if (hieuUng == 3 || hieuUng == 4) {
-            SoundManager.playElectric(DoiMatKhauActivity.this);
-            layoutGlitch.postDelayed(() -> {
-
-                handler.post(glitchRunnable);
-
-            }, 300);
-        }
+        hieuUngLogoManager.khoiTao();
 
 
         txtLoiMatKhau.setText("");
@@ -343,50 +332,30 @@ public class DoiMatKhauActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        handler.removeCallbacks(glitchRunnable);
+    protected void onStart() {
+        super.onStart();
+
+        if (hieuUngLogoManager != null) {
+            hieuUngLogoManager.tiepTuc();
+        }
     }
 
-    private Runnable glitchRunnable = new Runnable() {
-        @Override
-        public void run() {
-
-            if (hieuUng == 3) {
-
-                // =========================
-                // HIỆU ỨNG 3
-                // =========================
-
-                viewNhieu.setVisibility(View.VISIBLE);
-                layoutLogo.setAlpha(0f);
-
-                // Hiệu ứng logo xuất hiện glitch
-                HieuUngHelper.hieuUngGlitch(layoutLogo);
-
-                // Hiệu ứng nhiễu màn hình
-                viewNhieu.startGlitch(900);
-
-            } else if (hieuUng == 4) {
-                viewNhieu.setVisibility(View.GONE);
-                // =========================
-                // HIỆU ỨNG 4
-                // =========================
-
-                layoutGlitch.batDauGlitch(900);
-            }
-
-            // Phát nhạc electric.mp3
-            // Chỉ phát âm thanh hiệu ứng khi đang bật
-            if (nhacHieuUngNenSession.isNhacHieuUng()) {
-                SoundManager.playElectric(DoiMatKhauActivity.this);
-            }
-
-            // Nếu đang là hiệu ứng 3 hoặc 4
-            // thì 7 giây sau chạy lại
-            if (hieuUng == 3 || hieuUng == 4) {
-                handler.postDelayed(this, 15000);
-            }
+    @Override
+    protected void onStop() {
+        if (hieuUngLogoManager != null) {
+            hieuUngLogoManager.tamDung();
         }
-    };
+
+        super.onStop();
+    }
+
+    @Override
+    protected void onDestroy() {
+
+        if (hieuUngLogoManager != null) {
+            hieuUngLogoManager.dungHieuUng();
+        }
+
+        super.onDestroy();
+    }
 }

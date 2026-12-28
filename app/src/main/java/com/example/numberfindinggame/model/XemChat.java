@@ -2,8 +2,9 @@ package com.example.numberfindinggame.model;
 
 public class XemChat {
     private String maXemChat;
-    private boolean daXem;
-    private String maTinNhan;
+    private boolean daXem; //true là đã xem/ false chưa xem
+    private int soLuongChuaXem; // số lượng tin nhắn chưa xem
+    private String maPhongChat;
 
     private String maNguoiDung;
 
@@ -14,7 +15,8 @@ public class XemChat {
         return "XemChat{" +
                 "maXemChat='" + maXemChat + '\'' +
                 ", daXem=" + daXem +
-                ", maTinNhan='" + maTinNhan + '\'' +
+                ", soLuongChuaXem=" + soLuongChuaXem +
+                ", maPhongChat='" + maPhongChat + '\'' +
                 ", maNguoiDung='" + maNguoiDung + '\'' +
                 ", ngayTao=" + ngayTao +
                 '}';
@@ -36,12 +38,20 @@ public class XemChat {
         this.daXem = daXem;
     }
 
-    public String getMaTinNhan() {
-        return maTinNhan;
+    public int getSoLuongChuaXem() {
+        return soLuongChuaXem;
     }
 
-    public void setMaTinNhan(String maTinNhan) {
-        this.maTinNhan = maTinNhan;
+    public void setSoLuongChuaXem(int soLuongChuaXem) {
+        this.soLuongChuaXem = soLuongChuaXem;
+    }
+
+    public String getMaPhongChat() {
+        return maPhongChat;
+    }
+
+    public void setMaPhongChat(String maPhongChat) {
+        this.maPhongChat = maPhongChat;
     }
 
     public String getMaNguoiDung() {
@@ -60,10 +70,11 @@ public class XemChat {
         this.ngayTao = ngayTao;
     }
 
-    public XemChat(String maXemChat, boolean daXem, String maTinNhan, String maNguoiDung, long ngayTao) {
+    public XemChat(String maXemChat, boolean daXem, int soLuongChuaXem, String maPhongChat, String maNguoiDung, long ngayTao) {
         this.maXemChat = maXemChat;
         this.daXem = daXem;
-        this.maTinNhan = maTinNhan;
+        this.soLuongChuaXem = soLuongChuaXem;
+        this.maPhongChat = maPhongChat;
         this.maNguoiDung = maNguoiDung;
         this.ngayTao = ngayTao;
     }
