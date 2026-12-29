@@ -90,7 +90,7 @@ public class MapChoiLamToanAdapter extends RecyclerView.Adapter<MapChoiLamToanAd
                     "Câu hỏi " + (position + 1),
                     lamToan.getPhepTinh(),
                     lamToan.getDapAn(),
-                    2,
+                    manChoi,
                     dapAn -> {
 
                         // Kiểm tra đáp án

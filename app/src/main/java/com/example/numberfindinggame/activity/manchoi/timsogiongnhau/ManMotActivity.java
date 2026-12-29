@@ -1,4 +1,4 @@
-package com.example.numberfindinggame.activity.manchoi.timminmax;
+package com.example.numberfindinggame.activity.manchoi.timsogiongnhau;
 
 import android.os.Bundle;
 import android.util.TypedValue;
@@ -11,9 +11,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.manchoi.lamtoan.ManChoiLamToanActivity;
+import com.example.numberfindinggame.activity.manchoi.timminmax.ManChoiTimMinMaxActivity;
 import com.example.numberfindinggame.adapter.MangSongAdapter;
 import com.example.numberfindinggame.adapter.timminmax.MapChoiTimMinMaxAdapter;
+import com.example.numberfindinggame.adapter.timsogiongnhau.ManChoiTimSoGiongNhauAdapter;
+import com.example.numberfindinggame.adapter.timsogiongnhau.MapChoiTimSoGiongNhauAdapter;
 import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.constant.LoaiTimSo;
 import com.example.numberfindinggame.helper.DocSoHelper;
@@ -25,11 +27,12 @@ import com.example.numberfindinggame.model.TimSo;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 public class ManMotActivity extends AppCompatActivity {
 
     private RecyclerView recyclerViewTimSo;
-    private MapChoiTimMinMaxAdapter mapChoiTimMinMaxAdapter;
+    private MapChoiTimSoGiongNhauAdapter mapChoiTimSoGiongNhauAdapter;
     private List<TimSo> timSoList = new ArrayList<>();
 
 
@@ -61,9 +64,11 @@ public class ManMotActivity extends AppCompatActivity {
     }
 
     private void setEvent() {
+        txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
 
         khoiTao();
-        menuManChoiManager = new MenuManChoiManager(this, ManChoiTimMinMaxActivity.class, manChoi, sizeManChoi);
+        menuManChoiManager = new MenuManChoiManager(this, ManChoiTimSoGiongNhauActivity.class, manChoi, sizeManChoi);
 
         HieuUngHelper.xuatHienLanLuot(
                 recyclerViewTimSo,
@@ -71,162 +76,6 @@ public class ManMotActivity extends AppCompatActivity {
                 100
         );
 
-    }
-
-    private void khoiTaoManChoi() {
-
-
-        if (manChoi == 1) {
-            soCanTim = 1;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 10; //số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 4; //item cần thêm vào danh sách
-        } else if (manChoi == 2) {
-            soCanTim = 2;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 10;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 8; //item cần thêm vào danh sách
-        } else if (manChoi == 3) {
-            soCanTim = 3;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 12;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 12; //item cần thêm vào danh sách
-        } else if (manChoi == 4) {
-            soCanTim = 4;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 20;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 16; //item cần thêm vào danh sách
-        } else if (manChoi == 5) {
-            soCanTim = 5;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 20;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 16; //item cần thêm vào danh sách
-        } else if (manChoi == 6) {
-            soCanTim = 6;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 30;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 20; //item cần thêm vào danh sách
-        } else if (manChoi == 7) {
-            soCanTim = 7;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 30;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 20; //item cần thêm vào danh sách
-        } else if (manChoi == 8) {
-            soCanTim = 8;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 30;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 20; //item cần thêm vào danh sách
-        } else if (manChoi == 9) {
-            soCanTim = 9;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 40;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 30; //item cần thêm vào danh sách
-
-            txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-            txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        } else if (manChoi == 10) {
-            soCanTim = 10;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 50;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 30; //item cần thêm vào danh sách
-
-            txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-            txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-
-        } else if (manChoi == 11) {
-            soCanTim = 11;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 50;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 30; //item cần thêm vào danh sách
-
-            txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-            txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-
-        } else if (manChoi == 12) {
-            soCanTim = 12;
-            loaiTimSo = LoaiTimSo.TIM_MAX;
-            maxShuffle = 50;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 30; //item cần thêm vào danh sách
-
-            txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-            txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-
-        } else if (manChoi == 13) {
-            soCanTim = 13;
-            loaiTimSo = LoaiTimSo.TIM_MAX;
-            maxShuffle = 55;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 30; //item cần thêm vào danh sách
-
-            txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-            txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-
-        } else if (manChoi == 14) {
-            soCanTim = 14;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 55;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 30; //item cần thêm vào danh sách
-
-            txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-            txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-
-        } else if (manChoi == 15) {
-            soCanTim = 15;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 60;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 30; //item cần thêm vào danh sách
-
-            txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-            txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-
-        } else if (manChoi == 16) {
-            soCanTim = 16;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 65;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 30; //item cần thêm vào danh sách
-
-            txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-            txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-
-        } else if (manChoi == 17) {
-            soCanTim = 17;
-            loaiTimSo = LoaiTimSo.TIM_MAX;
-            maxShuffle = 65;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 30; //item cần thêm vào danh sách
-
-            txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-            txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-
-        } else if (manChoi == 18) {
-            soCanTim = 18;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 65;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 30; //item cần thêm vào danh sách
-
-            txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-            txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-
-        } else if (manChoi == 19) {
-            soCanTim = 19;
-            loaiTimSo = LoaiTimSo.TIM_MIN;
-            maxShuffle = 65;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 30; //item cần thêm vào danh sách
-
-            txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-            txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-
-        } else if (manChoi == 20) {
-            soCanTim = 20;
-            loaiTimSo = LoaiTimSo.TIM_MAX;
-            maxShuffle = 65;//số phần tử sẽ được thêm vào và được sắp xếp nghẫu nghiên
-            soCanThem = 30; //item cần thêm vào danh sách
-
-            txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
-            txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-
-        }
-
-
-        khoiTaoCauHoi();
     }
 
     private void khoiTaoCauHoi() {
@@ -239,7 +88,7 @@ public class ManMotActivity extends AppCompatActivity {
         }
 
         txtManChoi.setText("Màn " + DocSoHelper.docSo(manChoi));
-        txtCauHoi.setText("Tìm " + DocSoHelper.docSo(soCanTim) + " " + cauHoi + " trong các số sau ?");
+        txtCauHoi.setText("Tìm tất cả số giống nhau trong các số sau ?");
     }
 
 
@@ -251,25 +100,12 @@ public class ManMotActivity extends AppCompatActivity {
             //MessageHelper.success(this, "Man choi:" + manChoi);
         }
 
-        khoiTaoManChoi();
+        khoiTaoCauHoi();
+        taoDanhSachSoNgauNhien(manChoi);
 
-        List<Integer> dsSo = new ArrayList<>();
-
-        for (int i = 1; i <= maxShuffle; i++) {
-            dsSo.add(i);
-        }
-
-        Collections.shuffle(dsSo);
-
-        timSoList.clear();
-
-        for (int i = 0; i < soCanThem; i++) {
-            timSoList.add(new TimSo(dsSo.get(i)));
-        }
-
-        mapChoiTimMinMaxAdapter = new MapChoiTimMinMaxAdapter(this, timSoList, manChoi, soCanTim, ManMotActivity.class, loaiTimSo, sizeManChoi);
+        mapChoiTimSoGiongNhauAdapter = new MapChoiTimSoGiongNhauAdapter(this, timSoList, manChoi, ManMotActivity.class, sizeManChoi);
         recyclerViewTimSo.setLayoutManager(new GridLayoutManager(this, 4));
-        recyclerViewTimSo.setAdapter(mapChoiTimMinMaxAdapter);
+        recyclerViewTimSo.setAdapter(mapChoiTimSoGiongNhauAdapter);
 
         rvMang.setLayoutManager(
                 new LinearLayoutManager(this,
@@ -277,7 +113,7 @@ public class ManMotActivity extends AppCompatActivity {
                         false));
 
 
-        int soMangCon = mapChoiTimMinMaxAdapter.getMangChoi();
+        int soMangCon = mapChoiTimSoGiongNhauAdapter.getMangChoi();
 
         for (int i = 0; i < 5; i++) {
             mangSongList.add(new MangSong(i < soMangCon));
@@ -286,8 +122,59 @@ public class ManMotActivity extends AppCompatActivity {
         mangSongAdapter = new MangSongAdapter(mangSongList);
         rvMang.setAdapter(mangSongAdapter);
 
-        mapChoiTimMinMaxAdapter.setMangSongList(mangSongList);
-        mapChoiTimMinMaxAdapter.setMangSongAdapter(mangSongAdapter);
+        mapChoiTimSoGiongNhauAdapter.setMangSongList(mangSongList);
+        mapChoiTimSoGiongNhauAdapter.setMangSongAdapter(mangSongAdapter);
+    }
+
+    private void taoDanhSachSoNgauNhien(int manChoi) {
+
+        if (manChoi <= 0) return;
+
+        Random random = new Random();
+
+        // Số lượng phần tử tăng theo màn chơi
+        int soCanThem = 4 + manChoi * 2;
+
+        // Cứ 2 màn chơi tăng thêm 1 cặp
+        int soCap = (manChoi + 1) / 2;
+
+        List<Integer> dsSo = new ArrayList<>();
+
+        // Tạo các cặp số giống nhau
+        for (int i = 0; i < soCap; i++) {
+
+            int so;
+
+            do {
+                so = random.nextInt(100) + 1;
+            } while (dsSo.contains(so));
+
+            dsSo.add(so);
+            dsSo.add(so);
+        }
+
+        // Tạo các số còn lại không trùng nhau
+        int soLe = soCanThem - (soCap * 2);
+
+        for (int i = 0; i < soLe; i++) {
+
+            int so;
+
+            do {
+                so = random.nextInt(100) + 1;
+            } while (dsSo.contains(so));
+
+            dsSo.add(so);
+        }
+
+        // Trộn ngẫu nhiên
+        Collections.shuffle(dsSo);
+
+        timSoList.clear();
+
+        for (int so : dsSo) {
+            timSoList.add(new TimSo(so));
+        }
     }
 
     private void setControl() {

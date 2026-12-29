@@ -95,12 +95,12 @@ public class ManChoiTimMinMaxActivity extends AppCompatActivity {
     }
 
     private void khoiTao() {
-        manChoiList = taoDuLieuMau(20);
+        manChoiList = taoDuLieuMau(200);
         adapter = new ManChoiTimMinMaxAdapter(this, manChoiList, manChoiHienTai);
         recyclerView.setLayoutManager(new GridLayoutManager(this, 4));
         recyclerView.setAdapter(adapter);
         // Scroll đến màn 10 (index = 9)
-        recyclerView.scrollToPosition(manChoiHienTai);
+        recyclerView.scrollToPosition(manChoiHienTai - 1);
     }
 
     private void layManChoiHienTai(String maNguoiDung) {

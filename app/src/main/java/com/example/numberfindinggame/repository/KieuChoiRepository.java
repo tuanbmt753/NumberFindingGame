@@ -49,6 +49,14 @@ public class KieuChoiRepository {
                 tenTruong = "lamToan";
                 break;
 
+            case LoaiKieuChoi.TIM_SO_GIONG_NHAU:
+                tenTruong = "timSoGiongNhau";
+                break;
+
+            case LoaiKieuChoi.TIM_SO_DA_CHO:
+                tenTruong = "timSoDaCho";
+                break;
+
             default:
                 listener.onFailure("Loại kiểu chơi không hợp lệ");
                 return;

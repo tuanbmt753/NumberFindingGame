@@ -95,12 +95,12 @@ public class ManChoiLamToanActivity extends AppCompatActivity {
     }
 
     private void khoiTao() {
-        manChoiList = taoDuLieuMau(9);
+        manChoiList = taoDuLieuMau(100);
         adapter = new ManChoiLamToanAdapter(this, manChoiList, manChoiHienTai);
         recyclerView.setLayoutManager(new GridLayoutManager(this, 4));
         recyclerView.setAdapter(adapter);
         // Scroll đến màn 10 (index = 9)
-        recyclerView.scrollToPosition(manChoiHienTai);
+        recyclerView.scrollToPosition(manChoiHienTai - 1);
     }
 
     private void layManChoiHienTai(String maNguoiDung) {

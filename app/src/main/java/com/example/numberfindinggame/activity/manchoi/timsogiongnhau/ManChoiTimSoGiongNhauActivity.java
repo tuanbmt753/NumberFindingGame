@@ -1,4 +1,4 @@
-package com.example.numberfindinggame.activity.manchoi.timminmax;
+package com.example.numberfindinggame.activity.manchoi.timsogiongnhau;
 
 import static com.example.numberfindinggame.helper.HinhAnhHelper.chuyenByteSangBitMap;
 import static com.example.numberfindinggame.helper.HinhAnhHelper.chuyenStringSangByte;
@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.adapter.timminmax.ManChoiTimMinMaxAdapter;
+import com.example.numberfindinggame.adapter.timsogiongnhau.ManChoiTimSoGiongNhauAdapter;
 import com.example.numberfindinggame.constant.ActivityType;
 import com.example.numberfindinggame.helper.GlitchView;
 import com.example.numberfindinggame.helper.HieuUngGlitchLayout;
@@ -22,23 +23,23 @@ import com.example.numberfindinggame.helper.NetworkHelper;
 import com.example.numberfindinggame.manager.HieuUngLogoManager;
 import com.example.numberfindinggame.manager.MenuManager;
 import com.example.numberfindinggame.manager.MusicManager;
-import com.example.numberfindinggame.model.KieuChoi;
-import com.example.numberfindinggame.repository.KieuChoiRepository;
-import com.example.numberfindinggame.session.NhacHieuUngNenSession;
-import com.example.numberfindinggame.session.SessionManager;
 import com.example.numberfindinggame.manager.SoundManager;
+import com.example.numberfindinggame.model.KieuChoi;
 import com.example.numberfindinggame.model.ManChoi;
 import com.example.numberfindinggame.model.NguoiDung;
+import com.example.numberfindinggame.repository.KieuChoiRepository;
 import com.example.numberfindinggame.repository.NguoiDungRepository;
+import com.example.numberfindinggame.session.NhacHieuUngNenSession;
+import com.example.numberfindinggame.session.SessionManager;
 import com.example.numberfindinggame.utils.LoadingDialog;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ManChoiTimMinMaxActivity extends AppCompatActivity {
+public class ManChoiTimSoGiongNhauActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
-    private ManChoiTimMinMaxAdapter adapter;
+    private ManChoiTimSoGiongNhauAdapter adapter;
     private List<ManChoi> manChoiList;
 
 
@@ -87,7 +88,7 @@ public class ManChoiTimMinMaxActivity extends AppCompatActivity {
 
         hieuUngLogoManager.khoiTao();
 
-        maNguoiDung = SessionManager.getUserId(ManChoiTimMinMaxActivity.this);
+        maNguoiDung = SessionManager.getUserId(ManChoiTimSoGiongNhauActivity.this);
         layManChoiHienTai(maNguoiDung);
         layThongTinNguoiDung(maNguoiDung);
 
@@ -95,19 +96,19 @@ public class ManChoiTimMinMaxActivity extends AppCompatActivity {
     }
 
     private void khoiTao() {
-        manChoiList = taoDuLieuMau(20);
-        adapter = new ManChoiTimMinMaxAdapter(this, manChoiList, manChoiHienTai);
+        manChoiList = taoDuLieuMau(200);
+        adapter = new ManChoiTimSoGiongNhauAdapter(this, manChoiList, manChoiHienTai);
         recyclerView.setLayoutManager(new GridLayoutManager(this, 4));
         recyclerView.setAdapter(adapter);
         // Scroll đến màn 10 (index = 9)
-        recyclerView.scrollToPosition(manChoiHienTai);
+        recyclerView.scrollToPosition(manChoiHienTai - 1);
     }
 
     private void layManChoiHienTai(String maNguoiDung) {
-        if (!NetworkHelper.isConnected(ManChoiTimMinMaxActivity.this)) {
+        if (!NetworkHelper.isConnected(ManChoiTimSoGiongNhauActivity.this)) {
 
             MessageHelper.error(
-                    ManChoiTimMinMaxActivity.this,
+                    ManChoiTimSoGiongNhauActivity.this,
                     "Không có kết nối Internet"
             );
         }
@@ -130,7 +131,9 @@ public class ManChoiTimMinMaxActivity extends AppCompatActivity {
 
                         int manTimMinMax = kieuChoi.getTimMinMax();
                         int manLamToan = kieuChoi.getLamToan();
-                        manChoiHienTai = manTimMinMax;
+                        int timSoGiongNhau = kieuChoi.getTimSoGiongNhau();
+
+                        manChoiHienTai = timSoGiongNhau;
 
                         // Xử lý dữ liệu
                         khoiTao();
@@ -139,7 +142,7 @@ public class ManChoiTimMinMaxActivity extends AppCompatActivity {
                     @Override
                     public void onFailure(String loi) {
                         // Xử lý lỗi
-                        MessageHelper.error(ManChoiTimMinMaxActivity.this, loi);
+                        MessageHelper.error(ManChoiTimSoGiongNhauActivity.this, loi);
                     }
                 }
         );
@@ -167,10 +170,10 @@ public class ManChoiTimMinMaxActivity extends AppCompatActivity {
     }
 
     private void layThongTinNguoiDung(String maNguoiDung) {
-        if (!NetworkHelper.isConnected(ManChoiTimMinMaxActivity.this)) {
+        if (!NetworkHelper.isConnected(ManChoiTimSoGiongNhauActivity.this)) {
 
             MessageHelper.error(
-                    ManChoiTimMinMaxActivity.this,
+                    ManChoiTimSoGiongNhauActivity.this,
                     "Không có kết nối Internet"
             );
 
@@ -178,7 +181,7 @@ public class ManChoiTimMinMaxActivity extends AppCompatActivity {
         }
 
         LoadingDialog loading =
-                new LoadingDialog(ManChoiTimMinMaxActivity.this);
+                new LoadingDialog(ManChoiTimSoGiongNhauActivity.this);
         loading.setMessage("Đang lấy thông tin người dùng...");
         loading.show();
 

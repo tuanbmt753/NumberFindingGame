@@ -70,9 +70,10 @@ public class ManChoiTimMinMaxAdapter extends RecyclerView.Adapter<ManChoiTimMinM
             holder.tvManChoi.setEnabled(true);
             holder.tvManChoi.setTextColor(context.getResources().getColor(R.color.black));
         } else {
+            //Vẫn cho xem nhưng không mở khóa được
             holder.tvManChoi.setEnabled(false);
-            holder.tvManChoi.setTextColor(context.getResources().getColor(android.R.color.transparent));
-            holder.tvManChoi.setBackgroundColor(context.getResources().getColor(android.R.color.transparent));
+            holder.tvManChoi.setTextColor(context.getResources().getColor(android.R.color.black));
+            //holder.tvManChoi.setBackgroundColor(context.getResources().getColor(android.R.color.transparent));
         }
 
     }

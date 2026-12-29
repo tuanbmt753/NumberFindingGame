@@ -1,6 +1,7 @@
 package com.example.numberfindinggame.activity.manchoi.lamtoan;
 
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -40,8 +41,6 @@ public class ManMotActivity extends AppCompatActivity {
 
     private TextView txtManChoi, txtCauHoi;
     private Integer manChoi = -1;
-    private Integer soPhepTinh = -1;
-
     private Integer sizeManChoi = -1;
 
     @Override
@@ -56,6 +55,8 @@ public class ManMotActivity extends AppCompatActivity {
     }
 
     private void setEvent() {
+        txtManChoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        txtCauHoi.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
 
         if (getIntent().hasExtra(IntentKey.MAN_CHOI)) {
             manChoi = getIntent().getIntExtra(IntentKey.MAN_CHOI, 1);
@@ -79,53 +80,11 @@ public class ManMotActivity extends AppCompatActivity {
 
     private void khoiTaoManChoi() {
 
-        Integer taoPhepTinhNgauNhien = 0;
-
-        if (manChoi == 1) {
-            soPhepTinh = 1;
-            taoPhepTinhNgauNhien = 1;
-
-        } else if (manChoi == 2) {
-            soPhepTinh = 2;
-            taoPhepTinhNgauNhien = 1;
-
-        } else if (manChoi == 3) {
-            soPhepTinh = 3;
-            taoPhepTinhNgauNhien = 1;
-
-        } else if (manChoi == 4) {
-            soPhepTinh = 4;
-            taoPhepTinhNgauNhien = 1;
-
-        } else if (manChoi == 5) {
-            soPhepTinh = 4;
-            taoPhepTinhNgauNhien = 2;
-
-        } else if (manChoi == 6) {
-            soPhepTinh = 5;
-            taoPhepTinhNgauNhien = 1;
-
-        } else if (manChoi == 7) {
-            soPhepTinh = 5;
-            taoPhepTinhNgauNhien = 2;
-
-        } else if (manChoi == 8) {
-            soPhepTinh = 6;
-            taoPhepTinhNgauNhien = 1;
-
-        } else if (manChoi == 9) {
-            soPhepTinh = 6;
-            taoPhepTinhNgauNhien = 2;
-
-        }
-
-
-        if (taoPhepTinhNgauNhien == 1) {
-            LamToanHelper.taoPhepTinhNgauNhienKetQuaTuMotDenChin(soPhepTinh, lamToanList);
-        } else if (taoPhepTinhNgauNhien == 2) {
-            LamToanHelper.taoPhepTinhNgauNhienLonHonKhong(soPhepTinh, lamToanList);
-        }
-
+        LamToanHelper lamToanHelper = new LamToanHelper();
+        lamToanHelper.cauHinhPhepTinh(manChoi);
+        lamToanHelper.taoPhepTinhNgauNhien(
+                lamToanList
+        );
     }
 
     private void khoiTao() {

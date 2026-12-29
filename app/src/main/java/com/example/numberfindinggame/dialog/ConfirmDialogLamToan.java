@@ -20,14 +20,14 @@ import java.util.Random;
 public class ConfirmDialogLamToan {
 
     private final Dialog dialog;
-    private Integer donVi;
+    private Integer manChoi;
 
     public ConfirmDialogLamToan(
             Context context,
             String title,
             String phepTinh,
             String dapAn,
-            Integer donVi,
+            Integer manChoi,
             ConfirmCallback callback
     ) {
 
@@ -37,7 +37,7 @@ public class ConfirmDialogLamToan {
         dialog.setContentView(R.layout.layout_dialog_confirm_lam_toan);
         dialog.setCancelable(false);
 
-        this.donVi = donVi;
+        this.manChoi = manChoi;
 
         TextView txtTitle = dialog.findViewById(R.id.txtTitle);
         TextView txtMessage = dialog.findViewById(R.id.txtMessage);
@@ -49,10 +49,10 @@ public class ConfirmDialogLamToan {
                 dialog.findViewById(R.id.recyclerViewKetQua);
 
         recyclerViewKetQua.setLayoutManager(
-                new GridLayoutManager(context, 3)
+                new GridLayoutManager(context, 2)
         );
 
-        List<String> danhSachDapAn = taoDanhSachDapAn(dapAn);
+        List<String> danhSachDapAn = taoDanhSachDapAn(dapAn, manChoi);
 
         KetQuaLamToanAdapter adapter = new KetQuaLamToanAdapter(
                 context,
@@ -69,7 +69,7 @@ public class ConfirmDialogLamToan {
         recyclerViewKetQua.setAdapter(adapter);
     }
 
-    private List<String> taoDanhSachDapAn(String dapAn) {
+    private List<String> taoDanhSachDapAn(String dapAn, Integer manChoi) {
 
         List<String> danhSach = new ArrayList<>();
 
@@ -79,28 +79,57 @@ public class ConfirmDialogLamToan {
 
         Random random = new Random();
 
-        while (danhSach.size() < 3) {
+        // Độ lệch tăng theo màn chơi
+        int doLech = 5 + (manChoi - 1) * 3;
 
+        // Mức độ gần
+        int lechGan = Math.max(1, doLech / 3);
 
-            int dapAnSai = random.nextInt(9) + 1;
+        // Mức độ trung bình
+        int lechTrungBinh = Math.max(2, doLech);
 
-            if (dapAnDung > 10) {
-                if (donVi == 2) {
-                    dapAnSai = random.nextInt(100) + 1;
-                }
-            }
+        // Mức độ xa
+        int lechXa = Math.max(3, doLech * 2);
 
+        // Đáp án sai gần
+        danhSach.add(String.valueOf(
+                taoDapAnSai(dapAnDung, lechGan, random, danhSach)
+        ));
 
-            if (dapAnSai != dapAnDung &&
-                    !danhSach.contains(String.valueOf(dapAnSai))) {
+        // Đáp án sai trung bình
+        danhSach.add(String.valueOf(
+                taoDapAnSai(dapAnDung, lechTrungBinh, random, danhSach)
+        ));
 
-                danhSach.add(String.valueOf(dapAnSai));
-            }
-        }
+        // Đáp án sai xa
+        danhSach.add(String.valueOf(
+                taoDapAnSai(dapAnDung, lechXa, random, danhSach)
+        ));
 
         Collections.shuffle(danhSach);
 
         return danhSach;
+    }
+
+    private int taoDapAnSai(
+            int dapAnDung,
+            int doLech,
+            Random random,
+            List<String> danhSach) {
+
+        int dapAnSai;
+
+        do {
+            int lech = random.nextInt(doLech) + 1;
+
+            // Ngẫu nhiên cộng hoặc trừ
+            dapAnSai = random.nextBoolean()
+                    ? dapAnDung + lech
+                    : dapAnDung - lech;
+
+        } while (danhSach.contains(String.valueOf(dapAnSai)));
+
+        return dapAnSai;
     }
 
     public void show() {

@@ -1,4 +1,4 @@
-package com.example.numberfindinggame.adapter.timminmax;
+package com.example.numberfindinggame.adapter.timsogiongnhau;
 
 import android.app.Activity;
 import android.content.Context;
@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.manchoi.timminmax.ManChoiTimMinMaxActivity;
+import com.example.numberfindinggame.activity.manchoi.timsogiongnhau.ManChoiTimSoGiongNhauActivity;
 import com.example.numberfindinggame.adapter.MangSongAdapter;
 import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.constant.LoaiKieuChoi;
@@ -28,13 +29,10 @@ import com.example.numberfindinggame.session.SessionManager;
 
 import java.util.List;
 
-public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinMaxAdapter.ViewHolder> {
+public class MapChoiTimSoGiongNhauAdapter extends RecyclerView.Adapter<MapChoiTimSoGiongNhauAdapter.ViewHolder> {
 
     private Context context;
     private List<TimSo> timSoList;
-    private int minSo = -1;
-    private int maxSo = -1;
-
     private int mangChoi;
 
     private List<MangSong> mangSongList;
@@ -43,78 +41,24 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
 
     private String maNguoiDung;
 
-    private Integer soDaTim = 0;
     private KieuChoiRepository kieuChoiRepository;
 
     private Class<?> dichDen;
     private Integer manChoi = 0;
-    private Integer soCanTim = 0;
-
-    private String loaiTimSo;
     private Integer sizeManChoi = -1;
+    private boolean daKetThuc = false;
 
-    public MapChoiTimMinMaxAdapter(Context context, List<TimSo> timSoList, Integer manChoi, Integer soCanTim, Class<?> dichDen, String loaiTimSo, Integer sizeManChoi) {
+    public MapChoiTimSoGiongNhauAdapter(Context context, List<TimSo> timSoList, Integer manChoi, Class<?> dichDen, Integer sizeManChoi) {
         this.context = context;
         this.timSoList = timSoList;
         mangChoi = 5;
         this.dichDen = dichDen;
         this.manChoi = manChoi;
-        this.soCanTim = soCanTim;
-        this.loaiTimSo = loaiTimSo;
         this.sizeManChoi = sizeManChoi;
 
         maNguoiDung = SessionManager.getUserId(context);
-
-        if (loaiTimSo.equals(LoaiTimSo.TIM_MIN)) {
-            timSoBeNhat();
-        } else if (loaiTimSo.equals(LoaiTimSo.TIM_MAX)) {
-            timSoLonNhat();
-        }
-
         kieuChoiRepository = new KieuChoiRepository();
 
-    }
-
-    //Tìm số bé nhất
-    private void timSoBeNhat() {
-        if (timSoList != null && !timSoList.isEmpty()) {
-
-            for (TimSo item : timSoList) {
-                if (item.getSo() != -99999) {
-                    minSo = item.getSo();
-                    break;
-                }
-            }
-
-            for (TimSo item : timSoList) {
-                if (item.getSo() != -99999) {
-                    if (item.getSo() < minSo) {
-                        minSo = item.getSo();
-                    }
-                }
-            }
-        }
-    }
-
-    //Tìm số lớn nhất
-    private void timSoLonNhat() {
-        if (timSoList != null && !timSoList.isEmpty()) {
-
-            for (TimSo item : timSoList) {
-                if (item.getSo() != -99999) {
-                    maxSo = item.getSo();
-                    break;
-                }
-            }
-
-            for (TimSo item : timSoList) {
-                if (item.getSo() != -99999) {
-                    if (item.getSo() > maxSo) {
-                        maxSo = item.getSo();
-                    }
-                }
-            }
-        }
     }
 
 
@@ -141,78 +85,136 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
             if (mangChoi == 0) {
                 menuKetThuc(context, "❌ Rất tiếc!", "\uD83D\uDE22 Bạn đã không hoàn thành màn chơi hiện tại? Hãy chơi lại và cố gắng đạt kết quả tốt hơn.", 2);
             } else {
-                int so = timSo.getSo();
-                int soPhaiTim = -99999;
-                if (loaiTimSo.equals(LoaiTimSo.TIM_MAX)) {
-                    soPhaiTim = maxSo;
-                } else if (loaiTimSo.equals(LoaiTimSo.TIM_MIN)) {
-                    soPhaiTim = minSo;
-                }
+                int viTri = holder.getBindingAdapterPosition();
 
-                if (so == soPhaiTim) {
-                    //MessageHelper.success((Activity) context, "Số bé nhất là: " + so);
+                if (viTri == RecyclerView.NO_POSITION) return;
 
-                    soDaTim = soDaTim + 1;
-                    timSo.setSo(-1);
-                    notifyDataSetChanged();
+                SoundManager.playButton(context);
 
-
-                    if (loaiTimSo.equals(LoaiTimSo.TIM_MAX)) {
-                        timSoLonNhat();
-                    } else if (loaiTimSo.equals(LoaiTimSo.TIM_MIN)) {
-                        timSoBeNhat();
-                    }
-
-                    //Số cần tìm là theo soCanTim
-                    if (soDaTim == soCanTim) {
-                        kieuChoiRepository.luuKieuChoi(
-                                maNguoiDung,
-                                LoaiKieuChoi.TIM_MIN_MAX,
-                                manChoi,
-                                new KieuChoiRepository.OnKieuChoiListener() {
-
-                                    @Override
-                                    public void onSuccess() {
-                                        int hanhDong = 2;
-
-                                        if (dichDen != null) {
-                                            if (sizeManChoi == manChoi) {
-                                                hanhDong = 2;
-                                            } else {
-                                                hanhDong = 3;
-                                            }
-                                        }
-                                        // Đã lưu hoặc tiến trình cũ đã cao hơn
-                                        menuKetThuc(context, "✔\uFE0F Thành công", "\uD83C\uDF89 Bạn đã hoàn thành màn chơi hiện tại?", hanhDong);
-                                    }
-
-                                    @Override
-                                    public void onFailure(String loi) {
-                                        // Xử lý lỗi
-                                        MessageHelper.error((Activity) context, loi);
-                                    }
-                                }
-                        );
-                    }
-
-
-                } else {
-                    mangChoi = mangChoi - 1;
-                    mangSongList.clear();
-                    for (int i = 0; i < 5; i++) {
-                        mangSongList.add(new MangSong(i < mangChoi));
-                    }
-                    mangSongAdapter.notifyDataSetChanged();
-
-                    if (mangChoi == 0) {
-                        menuKetThuc(context, "❌ Rất tiếc!", "\uD83D\uDE22 Bạn đã không hoàn thành màn chơi hiện tại? Hãy chơi lại và cố gắng đạt kết quả tốt hơn.", 2);
-                    }
-
-                }
+                xuLyTimSo(viTri);
             }
 
 
         });
+    }
+
+    private int timViTriSoGiongNhau(int viTri) {
+
+        int soCanTim = timSoList.get(viTri).getSo();
+
+        // Không tìm số đã được đánh dấu
+        if (soCanTim == -99999) {
+            return -1;
+        }
+
+        for (int i = 0; i < timSoList.size(); i++) {
+
+            if (i == viTri) continue;
+
+            int soHienTai = timSoList.get(i).getSo();
+
+            if (soHienTai == soCanTim && soHienTai != -99999) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    private boolean conCapSoGiongNhau() {
+
+        for (int i = 0; i < timSoList.size(); i++) {
+
+            int so = timSoList.get(i).getSo();
+
+            if (so == -99999) continue;
+
+            for (int j = i + 1; j < timSoList.size(); j++) {
+
+                if (timSoList.get(j).getSo() == so) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private void xuLyTimSo(int viTri) {
+
+        if (daKetThuc) return;
+
+        TimSo timSo = timSoList.get(viTri);
+
+        if (timSo.getSo() == -99999) return;
+
+        int viTriGiongNhau = timViTriSoGiongNhau(viTri);
+
+        if (viTriGiongNhau != -1) {
+
+            // Tìm thấy cặp giống nhau
+            timSoList.get(viTri).setSo(-99999);
+            timSoList.get(viTriGiongNhau).setSo(-99999);
+
+            notifyItemChanged(viTri);
+            notifyItemChanged(viTriGiongNhau);
+
+            SoundManager.playButton(context);
+
+            // Kiểm tra đã tìm hết các cặp chưa
+            if (!conCapSoGiongNhau()) {
+                daKetThuc = true;
+
+                //Hoàn thành màn chơi
+                hienThiHoanThanh();
+            }
+
+        } else {
+
+            mangChoi = mangChoi - 1;
+            mangSongList.clear();
+            for (int i = 0; i < 5; i++) {
+                mangSongList.add(new MangSong(i < mangChoi));
+            }
+            mangSongAdapter.notifyDataSetChanged();
+
+            if (mangChoi == 0) {
+                menuKetThuc(context, "❌ Rất tiếc!", "\uD83D\uDE22 Bạn đã không hoàn thành màn chơi hiện tại? Hãy chơi lại và cố gắng đạt kết quả tốt hơn.", 2);
+            }
+        }
+    }
+
+    private void hienThiHoanThanh() {
+
+        SoundManager.playButton(context);
+        // Lưu tiến trình cao nhất
+        kieuChoiRepository.luuKieuChoi(
+                maNguoiDung,
+                LoaiKieuChoi.TIM_SO_GIONG_NHAU,
+                manChoi,
+                new KieuChoiRepository.OnKieuChoiListener() {
+                    @Override
+                    public void onSuccess() {
+                        int hanhDong = 2;
+
+                        if (dichDen != null) {
+                            if (sizeManChoi == manChoi) {
+                                hanhDong = 2;
+                            } else {
+                                hanhDong = 3;
+                            }
+                        }
+                        // Đã lưu hoặc tiến trình cũ đã cao hơn
+                        menuKetThuc(context, "✔\uFE0F Thành công", "\uD83C\uDF89 Bạn đã hoàn thành màn chơi hiện tại?", hanhDong);
+                    }
+
+                    @Override
+                    public void onFailure(String loi) {
+                        // Xử lý lỗi
+                        MessageHelper.error((Activity) context, loi);
+                    }
+                }
+        );
     }
 
     private void menuKetThuc(Context context, String title, String message, Integer hanhDong) {
@@ -221,7 +223,7 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
             @Override
             public void onManChoi() {
                 SoundManager.playButton(context);
-                Intent intent = new Intent(context, ManChoiTimMinMaxActivity.class);
+                Intent intent = new Intent(context, ManChoiTimSoGiongNhauActivity.class);
                 context.startActivity(intent);
                 ((Activity) context).finish();
             }

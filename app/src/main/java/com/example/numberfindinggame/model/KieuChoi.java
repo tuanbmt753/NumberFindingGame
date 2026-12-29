@@ -4,8 +4,12 @@ public class KieuChoi {
     private String maNguoiDung;
     private int timMinMax;
     private int lamToan;
+    private int timSoGiongNhau;
     private Long ngayCapNhat;
     private Long ngayTao;
+
+    public KieuChoi() {
+    }
 
     @Override
     public String toString() {
@@ -13,12 +17,10 @@ public class KieuChoi {
                 "maNguoiDung='" + maNguoiDung + '\'' +
                 ", timMinMax=" + timMinMax +
                 ", lamToan=" + lamToan +
+                ", timSoGiongNhau=" + timSoGiongNhau +
                 ", ngayCapNhat=" + ngayCapNhat +
                 ", ngayTao=" + ngayTao +
                 '}';
-    }
-
-    public KieuChoi() {
     }
 
     public String getMaNguoiDung() {
@@ -45,6 +47,14 @@ public class KieuChoi {
         this.lamToan = lamToan;
     }
 
+    public int getTimSoGiongNhau() {
+        return timSoGiongNhau;
+    }
+
+    public void setTimSoGiongNhau(int timSoGiongNhau) {
+        this.timSoGiongNhau = timSoGiongNhau;
+    }
+
     public Long getNgayCapNhat() {
         return ngayCapNhat;
     }
@@ -61,10 +71,11 @@ public class KieuChoi {
         this.ngayTao = ngayTao;
     }
 
-    public KieuChoi(String maNguoiDung, int timMinMax, int lamToan, Long ngayCapNhat, Long ngayTao) {
+    public KieuChoi(String maNguoiDung, int timMinMax, int lamToan, int timSoGiongNhau, Long ngayCapNhat, Long ngayTao) {
         this.maNguoiDung = maNguoiDung;
         this.timMinMax = timMinMax;
         this.lamToan = lamToan;
+        this.timSoGiongNhau = timSoGiongNhau;
         this.ngayCapNhat = ngayCapNhat;
         this.ngayTao = ngayTao;
     }

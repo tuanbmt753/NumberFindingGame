@@ -80,14 +80,14 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
         if (timSoList != null && !timSoList.isEmpty()) {
 
             for (TimSo item : timSoList) {
-                if (item.getSo() != -1) {
+                if (item.getSo() != -99999) {
                     minSo = item.getSo();
                     break;
                 }
             }
 
             for (TimSo item : timSoList) {
-                if (item.getSo() != -1) {
+                if (item.getSo() != -99999) {
                     if (item.getSo() < minSo) {
                         minSo = item.getSo();
                     }
@@ -101,14 +101,14 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
         if (timSoList != null && !timSoList.isEmpty()) {
 
             for (TimSo item : timSoList) {
-                if (item.getSo() != -1) {
+                if (item.getSo() != -99999) {
                     maxSo = item.getSo();
                     break;
                 }
             }
 
             for (TimSo item : timSoList) {
-                if (item.getSo() != -1) {
+                if (item.getSo() != -99999) {
                     if (item.getSo() > maxSo) {
                         maxSo = item.getSo();
                     }
@@ -130,7 +130,7 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
         TimSo timSo = timSoList.get(position);
         holder.tvTimSo.setText(String.valueOf(timSo.getSo()));
 
-        if (timSo.getSo() == -1) {
+        if (timSo.getSo() == -99999) {
             holder.tvTimSo.setTextColor(Color.WHITE);
         } else {
             holder.tvTimSo.setTextColor(Color.BLACK);
@@ -142,7 +142,7 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
                 menuKetThuc(context, "❌ Rất tiếc!", "\uD83D\uDE22 Bạn đã không hoàn thành màn chơi hiện tại? Hãy chơi lại và cố gắng đạt kết quả tốt hơn.", 2);
             } else {
                 int so = timSo.getSo();
-                int soPhaiTim = -1;
+                int soPhaiTim = -99999;
                 if (loaiTimSo.equals(LoaiTimSo.TIM_MAX)) {
                     soPhaiTim = maxSo;
                 } else if (loaiTimSo.equals(LoaiTimSo.TIM_MIN)) {
@@ -153,7 +153,7 @@ public class MapChoiTimMinMaxAdapter extends RecyclerView.Adapter<MapChoiTimMinM
                     //MessageHelper.success((Activity) context, "Số bé nhất là: " + so);
 
                     soDaTim = soDaTim + 1;
-                    timSo.setSo(-1);
+                    timSo.setSo(-99999);
                     notifyDataSetChanged();
 
 

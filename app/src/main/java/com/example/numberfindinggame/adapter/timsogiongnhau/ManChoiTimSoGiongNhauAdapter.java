@@ -1,4 +1,4 @@
-package com.example.numberfindinggame.adapter.timminmax;
+package com.example.numberfindinggame.adapter.timsogiongnhau;
 
 import android.app.Activity;
 import android.content.Context;
@@ -12,20 +12,20 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.manchoi.timminmax.ManMotActivity;
+import com.example.numberfindinggame.activity.manchoi.timsogiongnhau.ManMotActivity;
 import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.model.ManChoi;
 
 import java.util.List;
 
-public class ManChoiTimMinMaxAdapter extends RecyclerView.Adapter<ManChoiTimMinMaxAdapter.ViewHolder> {
+public class ManChoiTimSoGiongNhauAdapter extends RecyclerView.Adapter<ManChoiTimSoGiongNhauAdapter.ViewHolder> {
 
     private Context context;
     private List<ManChoi> manChoiList;
     private int manHienTai;
 
-    public ManChoiTimMinMaxAdapter(Context context, List<ManChoi> manChoiList, int manHienTai) {
+    public ManChoiTimSoGiongNhauAdapter(Context context, List<ManChoi> manChoiList, int manHienTai) {
         this.context = context;
         this.manChoiList = manChoiList;
         this.manHienTai = manHienTai;
@@ -70,9 +70,11 @@ public class ManChoiTimMinMaxAdapter extends RecyclerView.Adapter<ManChoiTimMinM
             holder.tvManChoi.setEnabled(true);
             holder.tvManChoi.setTextColor(context.getResources().getColor(R.color.black));
         } else {
+
+            //Vẫn cho xem nhưng không mở khóa được
             holder.tvManChoi.setEnabled(false);
-            holder.tvManChoi.setTextColor(context.getResources().getColor(android.R.color.transparent));
-            holder.tvManChoi.setBackgroundColor(context.getResources().getColor(android.R.color.transparent));
+            holder.tvManChoi.setTextColor(context.getResources().getColor(android.R.color.black));
+            //holder.tvManChoi.setBackgroundColor(context.getResources().getColor(android.R.color.transparent));
         }
 
     }

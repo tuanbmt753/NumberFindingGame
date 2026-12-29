@@ -43,6 +43,12 @@
             android:name=".activity.manchoi.lamtoan.ManMotActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".activity.manchoi.timsogiongnhau.ManChoiTimSoGiongNhauActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.manchoi.timsogiongnhau.ManMotActivity"
+            android:exported="false" />
 
         <activity
             android:name=".activity.manchoi.timminmax.ManChoiTimMinMaxActivity"
