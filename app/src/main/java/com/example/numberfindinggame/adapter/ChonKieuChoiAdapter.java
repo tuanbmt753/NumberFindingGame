@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.manchoi.lamtoan.ManChoiLamToanActivity;
 import com.example.numberfindinggame.activity.manchoi.timminmax.ManChoiTimMinMaxActivity;
+import com.example.numberfindinggame.activity.manchoi.timsodacho.ManChoiTimSoDaChoActivity;
 import com.example.numberfindinggame.activity.manchoi.timsogiongnhau.ManChoiTimSoGiongNhauActivity;
 import com.example.numberfindinggame.constant.LoaiKieuChoi;
 import com.example.numberfindinggame.manager.SoundManager;
@@ -65,6 +66,11 @@ public class ChonKieuChoiAdapter extends RecyclerView.Adapter<ChonKieuChoiAdapte
             ((Activity) context).finish();
         } else if (chonKieuChoi.getMa().equals(LoaiKieuChoi.TIM_SO_GIONG_NHAU)) {
             Intent intent = new Intent(context, ManChoiTimSoGiongNhauActivity.class);
+            context.startActivity(intent);
+            ((Activity) context).finish();
+        }
+        else if (chonKieuChoi.getMa().equals(LoaiKieuChoi.TIM_SO_DA_CHO)) {
+            Intent intent = new Intent(context, ManChoiTimSoDaChoActivity.class);
             context.startActivity(intent);
             ((Activity) context).finish();
         }

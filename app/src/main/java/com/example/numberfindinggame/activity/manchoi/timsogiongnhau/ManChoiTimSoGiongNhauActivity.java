@@ -96,7 +96,7 @@ public class ManChoiTimSoGiongNhauActivity extends AppCompatActivity {
     }
 
     private void khoiTao() {
-        manChoiList = taoDuLieuMau(200);
+        manChoiList = taoDuLieuMau(400);
         adapter = new ManChoiTimSoGiongNhauAdapter(this, manChoiList, manChoiHienTai);
         recyclerView.setLayoutManager(new GridLayoutManager(this, 4));
         recyclerView.setAdapter(adapter);

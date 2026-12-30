@@ -95,7 +95,7 @@ public class ManChoiLamToanActivity extends AppCompatActivity {
     }
 
     private void khoiTao() {
-        manChoiList = taoDuLieuMau(100);
+        manChoiList = taoDuLieuMau(400);
         adapter = new ManChoiLamToanAdapter(this, manChoiList, manChoiHienTai);
         recyclerView.setLayoutManager(new GridLayoutManager(this, 4));
         recyclerView.setAdapter(adapter);

@@ -53,6 +53,15 @@
         <activity
             android:name=".activity.manchoi.timminmax.ManChoiTimMinMaxActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".activity.manchoi.timsodacho.ManChoiTimSoDaChoActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activity.manchoi.timsodacho.ManMotActivity"
+            android:exported="false" />
+
         <activity
             android:name=".activity.nguoidung.XemAnhDaiDienActivity"
             android:exported="false" />

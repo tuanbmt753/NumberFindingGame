@@ -76,6 +76,7 @@ public class MapChoiTimSoGiongNhauAdapter extends RecyclerView.Adapter<MapChoiTi
 
         if (timSo.getSo() == -99999) {
             holder.tvTimSo.setTextColor(Color.WHITE);
+            holder.tvTimSo.setEnabled(false);
         } else {
             holder.tvTimSo.setTextColor(Color.BLACK);
         }

@@ -5,6 +5,7 @@ public class KieuChoi {
     private int timMinMax;
     private int lamToan;
     private int timSoGiongNhau;
+    private int timSoDaCho;
     private Long ngayCapNhat;
     private Long ngayTao;
 
@@ -18,6 +19,7 @@ public class KieuChoi {
                 ", timMinMax=" + timMinMax +
                 ", lamToan=" + lamToan +
                 ", timSoGiongNhau=" + timSoGiongNhau +
+                ", timSoDaCho=" + timSoDaCho +
                 ", ngayCapNhat=" + ngayCapNhat +
                 ", ngayTao=" + ngayTao +
                 '}';
@@ -55,6 +57,14 @@ public class KieuChoi {
         this.timSoGiongNhau = timSoGiongNhau;
     }
 
+    public int getTimSoDaCho() {
+        return timSoDaCho;
+    }
+
+    public void setTimSoDaCho(int timSoDaCho) {
+        this.timSoDaCho = timSoDaCho;
+    }
+
     public Long getNgayCapNhat() {
         return ngayCapNhat;
     }
@@ -71,11 +81,12 @@ public class KieuChoi {
         this.ngayTao = ngayTao;
     }
 
-    public KieuChoi(String maNguoiDung, int timMinMax, int lamToan, int timSoGiongNhau, Long ngayCapNhat, Long ngayTao) {
+    public KieuChoi(String maNguoiDung, int timMinMax, int lamToan, int timSoGiongNhau, int timSoDaCho, Long ngayCapNhat, Long ngayTao) {
         this.maNguoiDung = maNguoiDung;
         this.timMinMax = timMinMax;
         this.lamToan = lamToan;
         this.timSoGiongNhau = timSoGiongNhau;
+        this.timSoDaCho = timSoDaCho;
         this.ngayCapNhat = ngayCapNhat;
         this.ngayTao = ngayTao;
     }

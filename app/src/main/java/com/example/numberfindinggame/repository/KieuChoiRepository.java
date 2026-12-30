@@ -9,7 +9,9 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.ValueEventListener;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class KieuChoiRepository {
@@ -165,6 +167,55 @@ public class KieuChoiRepository {
                         listener.onFailure(error.getMessage());
                     }
                 });
+    }
+
+    public void layDanhSachKieuChoi(
+            OnGetDanhSachKieuChoiListener listener
+    ) {
+
+        FirebaseManager.kieuChoi()
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+
+                    @Override
+                    public void onDataChange(DataSnapshot snapshot) {
+
+                        List<KieuChoi> danhSach = new ArrayList<>();
+
+                        if (!snapshot.exists()) {
+                            listener.onSuccess(danhSach);
+                            return;
+                        }
+
+                        for (DataSnapshot data : snapshot.getChildren()) {
+
+                            KieuChoi kieuChoi = data.getValue(KieuChoi.class);
+
+                            if (kieuChoi != null) {
+
+                                // Lấy mã người dùng từ key nếu cần
+                                if (kieuChoi.getMaNguoiDung() == null) {
+                                    kieuChoi.setMaNguoiDung(data.getKey());
+                                }
+
+                                danhSach.add(kieuChoi);
+                            }
+                        }
+
+                        listener.onSuccess(danhSach);
+                    }
+
+                    @Override
+                    public void onCancelled(DatabaseError error) {
+                        listener.onFailure(error.getMessage());
+                    }
+                });
+    }
+
+    public interface OnGetDanhSachKieuChoiListener {
+
+        void onSuccess(List<KieuChoi> danhSach);
+
+        void onFailure(String loi);
     }
 
 
