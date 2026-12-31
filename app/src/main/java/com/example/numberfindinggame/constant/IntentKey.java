@@ -22,4 +22,6 @@ public class IntentKey {
     public static final String MAN_CHOI = "MAN_CHOI";
     public static final String SIZE_MAN_CHOI = "SIZE_MAN_CHOI";
 
+    public static final String LOAI_KIEU_CHOI = "LOAI_KIEU_CHOI";
+
 }

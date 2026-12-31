@@ -22,6 +22,7 @@ public class KieuChoiRepository {
         void onFailure(String loi);
     }
 
+
     public void luuKieuChoi(
             String maNguoiDung,
             String loaiKieuChoi,
@@ -40,23 +41,28 @@ public class KieuChoiRepository {
         }
 
         String tenTruong;
+        String tenTruongNgayCapNhat;
 
         switch (loaiKieuChoi) {
 
             case LoaiKieuChoi.TIM_MIN_MAX:
                 tenTruong = "timMinMax";
+                tenTruongNgayCapNhat = "ngayCapNhatTimMinMax";
                 break;
 
             case LoaiKieuChoi.LAM_TOAN:
                 tenTruong = "lamToan";
+                tenTruongNgayCapNhat = "ngayCapNhatLamToan";
                 break;
 
             case LoaiKieuChoi.TIM_SO_GIONG_NHAU:
                 tenTruong = "timSoGiongNhau";
+                tenTruongNgayCapNhat = "ngayCapNhatTimSoGiongNhau";
                 break;
 
             case LoaiKieuChoi.TIM_SO_DA_CHO:
                 tenTruong = "timSoDaCho";
+                tenTruongNgayCapNhat = "ngayCapNhatTimSoDaCho";
                 break;
 
             default:
@@ -75,7 +81,7 @@ public class KieuChoiRepository {
                 Integer manChoiCu = snapshot.child(tenTruong)
                         .getValue(Integer.class);
 
-                // Nếu màn chơi mới không cao hơn thì không cập nhật
+                // Không cập nhật nếu màn mới không cao hơn màn cũ
                 if (manChoiCu != null && manChoi <= manChoiCu) {
                     listener.onSuccess();
                     return;
@@ -87,8 +93,11 @@ public class KieuChoiRepository {
 
                 duLieu.put("maNguoiDung", maNguoiDung);
                 duLieu.put(tenTruong, manChoi);
-                duLieu.put("ngayCapNhat", thoiGian);
 
+                // Cập nhật ngày riêng của loại chơi
+                duLieu.put(tenTruongNgayCapNhat, thoiGian);
+
+                // Chỉ thêm ngày tạo khi người dùng chưa có dữ liệu
                 if (!snapshot.exists()) {
                     duLieu.put("ngayTao", thoiGian);
                 }
@@ -108,6 +117,7 @@ public class KieuChoiRepository {
             }
         });
     }
+
 
     public void xoaKieuChoi(
             String maNguoiDung,

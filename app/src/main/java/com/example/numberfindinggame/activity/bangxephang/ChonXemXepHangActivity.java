@@ -13,8 +13,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.adapter.BangXepHangAdapter;
-import com.example.numberfindinggame.adapter.ChonKieuChoiAdapter;
+import com.example.numberfindinggame.adapter.bangxephang.ChonXemXepHangAdapter;
 import com.example.numberfindinggame.constant.DanhSachChonKieuChoi;
 import com.example.numberfindinggame.helper.GlitchView;
 import com.example.numberfindinggame.helper.HieuUngGlitchLayout;
@@ -33,7 +32,7 @@ import com.example.numberfindinggame.utils.LoadingDialog;
 
 import java.util.ArrayList;
 
-public class ChonKieuChoiActivity extends AppCompatActivity {
+public class ChonXemXepHangActivity extends AppCompatActivity {
     private NguoiDungRepository nguoiDungRepository = new NguoiDungRepository();
 
     private String maNguoiDung;
@@ -50,7 +49,7 @@ public class ChonKieuChoiActivity extends AppCompatActivity {
 
     private RecyclerView recyclerViewKieuChoi;
 
-    private BangXepHangAdapter bangXepHangAdapter;
+    private ChonXemXepHangAdapter chonXemXepHangAdapter;
     private ArrayList<ChonKieuChoi> chonKieuChoiArrayList = new ArrayList<>();
 
     @Override
@@ -84,7 +83,7 @@ public class ChonKieuChoiActivity extends AppCompatActivity {
 
         hieuUngLogoManager.khoiTao();
 
-        maNguoiDung = SessionManager.getUserId(ChonKieuChoiActivity.this);
+        maNguoiDung = SessionManager.getUserId(ChonXemXepHangActivity.this);
 
         layThongTinNguoiDung(maNguoiDung);
         khoiTao();
@@ -95,10 +94,10 @@ public class ChonKieuChoiActivity extends AppCompatActivity {
         DanhSachChonKieuChoi danhSachChonKieuChoi = new DanhSachChonKieuChoi();
         chonKieuChoiArrayList.addAll(danhSachChonKieuChoi.getDsChonKieuChois());
 
-        bangXepHangAdapter = new BangXepHangAdapter(this, chonKieuChoiArrayList);
+        chonXemXepHangAdapter = new ChonXemXepHangAdapter(this, chonKieuChoiArrayList);
 
         recyclerViewKieuChoi.setLayoutManager(new GridLayoutManager(this, 1));
-        recyclerViewKieuChoi.setAdapter(bangXepHangAdapter);
+        recyclerViewKieuChoi.setAdapter(chonXemXepHangAdapter);
     }
 
     private void setControl() {
@@ -113,10 +112,10 @@ public class ChonKieuChoiActivity extends AppCompatActivity {
     }
 
     private void layThongTinNguoiDung(String maNguoiDung) {
-        if (!NetworkHelper.isConnected(ChonKieuChoiActivity.this)) {
+        if (!NetworkHelper.isConnected(ChonXemXepHangActivity.this)) {
 
             MessageHelper.error(
-                    ChonKieuChoiActivity.this,
+                    ChonXemXepHangActivity.this,
                     "Không có kết nối Internet"
             );
 
@@ -124,7 +123,7 @@ public class ChonKieuChoiActivity extends AppCompatActivity {
         }
 
         LoadingDialog loading =
-                new LoadingDialog(ChonKieuChoiActivity.this);
+                new LoadingDialog(ChonXemXepHangActivity.this);
         loading.setMessage("Đang lấy thông tin người dùng...");
         loading.show();
 

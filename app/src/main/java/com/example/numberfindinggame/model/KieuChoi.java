@@ -6,7 +6,10 @@ public class KieuChoi {
     private int lamToan;
     private int timSoGiongNhau;
     private int timSoDaCho;
-    private Long ngayCapNhat;
+    private Long ngayCapNhatTimMinMax;
+    private Long ngayCapNhatLamToan;
+    private Long ngayCapNhatTimSoGiongNhau;
+    private Long ngayCapNhatTimSoDaCho;
     private Long ngayTao;
 
     public KieuChoi() {
@@ -20,7 +23,10 @@ public class KieuChoi {
                 ", lamToan=" + lamToan +
                 ", timSoGiongNhau=" + timSoGiongNhau +
                 ", timSoDaCho=" + timSoDaCho +
-                ", ngayCapNhat=" + ngayCapNhat +
+                ", ngayCapNhatTimMinMax=" + ngayCapNhatTimMinMax +
+                ", ngayCapNhatLamToan=" + ngayCapNhatLamToan +
+                ", ngayCapNhatTimSoGiongNhau=" + ngayCapNhatTimSoGiongNhau +
+                ", ngayCapNhatTimSoDaCho=" + ngayCapNhatTimSoDaCho +
                 ", ngayTao=" + ngayTao +
                 '}';
     }
@@ -65,12 +71,36 @@ public class KieuChoi {
         this.timSoDaCho = timSoDaCho;
     }
 
-    public Long getNgayCapNhat() {
-        return ngayCapNhat;
+    public Long getNgayCapNhatTimMinMax() {
+        return ngayCapNhatTimMinMax;
     }
 
-    public void setNgayCapNhat(Long ngayCapNhat) {
-        this.ngayCapNhat = ngayCapNhat;
+    public void setNgayCapNhatTimMinMax(Long ngayCapNhatTimMinMax) {
+        this.ngayCapNhatTimMinMax = ngayCapNhatTimMinMax;
+    }
+
+    public Long getNgayCapNhatLamToan() {
+        return ngayCapNhatLamToan;
+    }
+
+    public void setNgayCapNhatLamToan(Long ngayCapNhatLamToan) {
+        this.ngayCapNhatLamToan = ngayCapNhatLamToan;
+    }
+
+    public Long getNgayCapNhatTimSoGiongNhau() {
+        return ngayCapNhatTimSoGiongNhau;
+    }
+
+    public void setNgayCapNhatTimSoGiongNhau(Long ngayCapNhatTimSoGiongNhau) {
+        this.ngayCapNhatTimSoGiongNhau = ngayCapNhatTimSoGiongNhau;
+    }
+
+    public Long getNgayCapNhatTimSoDaCho() {
+        return ngayCapNhatTimSoDaCho;
+    }
+
+    public void setNgayCapNhatTimSoDaCho(Long ngayCapNhatTimSoDaCho) {
+        this.ngayCapNhatTimSoDaCho = ngayCapNhatTimSoDaCho;
     }
 
     public Long getNgayTao() {
@@ -81,13 +111,16 @@ public class KieuChoi {
         this.ngayTao = ngayTao;
     }
 
-    public KieuChoi(String maNguoiDung, int timMinMax, int lamToan, int timSoGiongNhau, int timSoDaCho, Long ngayCapNhat, Long ngayTao) {
+    public KieuChoi(String maNguoiDung, int timMinMax, int lamToan, int timSoGiongNhau, int timSoDaCho, Long ngayCapNhatTimMinMax, Long ngayCapNhatLamToan, Long ngayCapNhatTimSoGiongNhau, Long ngayCapNhatTimSoDaCho, Long ngayTao) {
         this.maNguoiDung = maNguoiDung;
         this.timMinMax = timMinMax;
         this.lamToan = lamToan;
         this.timSoGiongNhau = timSoGiongNhau;
         this.timSoDaCho = timSoDaCho;
-        this.ngayCapNhat = ngayCapNhat;
+        this.ngayCapNhatTimMinMax = ngayCapNhatTimMinMax;
+        this.ngayCapNhatLamToan = ngayCapNhatLamToan;
+        this.ngayCapNhatTimSoGiongNhau = ngayCapNhatTimSoGiongNhau;
+        this.ngayCapNhatTimSoDaCho = ngayCapNhatTimSoDaCho;
         this.ngayTao = ngayTao;
     }
 }

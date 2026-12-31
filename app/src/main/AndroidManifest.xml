@@ -63,6 +63,13 @@
             android:exported="false" />
 
         <activity
+            android:name=".activity.bangxephang.ChonXemXepHangActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.bangxephang.BangXepHangActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".activity.nguoidung.XemAnhDaiDienActivity"
             android:exported="false" />
         <activity

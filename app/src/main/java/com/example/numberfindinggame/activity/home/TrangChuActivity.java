@@ -22,6 +22,7 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.BanBe.BanBeActivity;
+import com.example.numberfindinggame.activity.bangxephang.ChonXemXepHangActivity;
 import com.example.numberfindinggame.activity.manchoi.ChonKieuChoiActivity;
 import com.example.numberfindinggame.activity.nguoidung.ThongTinNguoiDungActivity;
 import com.example.numberfindinggame.activity.setting.SettingActivity;
@@ -51,7 +52,7 @@ import com.google.android.material.card.MaterialCardView;
 import com.google.firebase.database.ValueEventListener;
 
 public class TrangChuActivity extends AppCompatActivity {
-    private MaterialCardView cardCaiDat, cardThoat, cardTaiKhoan, cardMap, cardBanBe;
+    private MaterialCardView cardCaiDat, cardThoat, cardTaiKhoan, cardMap, cardBanBe, cardBangXepHang;
     private ValueEventListener dangHoatDongListener;
 
 
@@ -242,6 +243,21 @@ public class TrangChuActivity extends AppCompatActivity {
                 finish();
             }
         });
+
+        cardBangXepHang.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(
+                        TrangChuActivity.this,
+                        ChonXemXepHangActivity.class
+                );
+
+                SoundManager.playButton(TrangChuActivity.this);
+
+                startActivity(intent);
+                finish();
+            }
+        });
     }
 
     private void layThongTinNguoiDung() {
@@ -293,6 +309,7 @@ public class TrangChuActivity extends AppCompatActivity {
         cardTaiKhoan = findViewById(R.id.cardTaiKhoan);
         cardMap = findViewById(R.id.cardMap);
         cardBanBe = findViewById(R.id.cardBanBe);
+        cardBangXepHang = findViewById(R.id.cardBangXepHang);
 
         imgLogo = findViewById(R.id.imgLogo);
         layoutLogo = findViewById(R.id.layoutLogo);

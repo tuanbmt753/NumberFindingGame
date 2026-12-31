@@ -1,4 +1,4 @@
-package com.example.numberfindinggame.adapter;
+package com.example.numberfindinggame.adapter.bangxephang;
 
 import android.app.Activity;
 import android.content.Context;
@@ -12,10 +12,12 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
+import com.example.numberfindinggame.activity.bangxephang.BangXepHangActivity;
 import com.example.numberfindinggame.activity.manchoi.lamtoan.ManChoiLamToanActivity;
 import com.example.numberfindinggame.activity.manchoi.timminmax.ManChoiTimMinMaxActivity;
 import com.example.numberfindinggame.activity.manchoi.timsodacho.ManChoiTimSoDaChoActivity;
 import com.example.numberfindinggame.activity.manchoi.timsogiongnhau.ManChoiTimSoGiongNhauActivity;
+import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.constant.LoaiKieuChoi;
 import com.example.numberfindinggame.manager.SoundManager;
 import com.example.numberfindinggame.model.ChonKieuChoi;
@@ -23,12 +25,12 @@ import com.google.android.material.card.MaterialCardView;
 
 import java.util.List;
 
-public class BangXepHangAdapter extends RecyclerView.Adapter<BangXepHangAdapter.ViewHolder> {
+public class ChonXemXepHangAdapter extends RecyclerView.Adapter<ChonXemXepHangAdapter.ViewHolder> {
 
     private Context context;
     private List<ChonKieuChoi> chonKieuChoiList;
 
-    public BangXepHangAdapter(Context context, List<ChonKieuChoi> chonKieuChoiList) {
+    public ChonXemXepHangAdapter(Context context, List<ChonKieuChoi> chonKieuChoiList) {
         this.context = context;
         this.chonKieuChoiList = chonKieuChoiList;
     }
@@ -46,6 +48,8 @@ public class BangXepHangAdapter extends RecyclerView.Adapter<BangXepHangAdapter.
         holder.tvTenKieuChoi.setText(chonKieuChoi.getTenKieuChoi());
         holder.tvGhiChu.setText(chonKieuChoi.getChuThich());
 
+        holder.tvGhiChu.setVisibility(View.GONE);
+
         holder.cardKieuChoi.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -56,25 +60,10 @@ public class BangXepHangAdapter extends RecyclerView.Adapter<BangXepHangAdapter.
     }
 
     private void chuyenManHinh(ChonKieuChoi chonKieuChoi) {
-        if (chonKieuChoi.getMa().equals(LoaiKieuChoi.TIM_MIN_MAX)) {
-            Intent intent = new Intent(context, ManChoiTimMinMaxActivity.class);
-            context.startActivity(intent);
-            ((Activity) context).finish();
-        } else if (chonKieuChoi.getMa().equals(LoaiKieuChoi.LAM_TOAN)) {
-            Intent intent = new Intent(context, ManChoiLamToanActivity.class);
-            context.startActivity(intent);
-            ((Activity) context).finish();
-        } else if (chonKieuChoi.getMa().equals(LoaiKieuChoi.TIM_SO_GIONG_NHAU)) {
-            Intent intent = new Intent(context, ManChoiTimSoGiongNhauActivity.class);
-            context.startActivity(intent);
-            ((Activity) context).finish();
-        }
-        else if (chonKieuChoi.getMa().equals(LoaiKieuChoi.TIM_SO_DA_CHO)) {
-            Intent intent = new Intent(context, ManChoiTimSoDaChoActivity.class);
-            context.startActivity(intent);
-            ((Activity) context).finish();
-        }
-
+        Intent intent = new Intent(context, BangXepHangActivity.class);
+        intent.putExtra(IntentKey.LOAI_KIEU_CHOI, chonKieuChoi.getMa());
+        context.startActivity(intent);
+        ((Activity) context).finish();
     }
 
 

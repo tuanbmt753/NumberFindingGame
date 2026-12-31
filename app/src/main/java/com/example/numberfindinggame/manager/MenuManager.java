@@ -11,6 +11,7 @@ import com.example.numberfindinggame.R;
 import com.example.numberfindinggame.activity.BanBe.BanBeActivity;
 import com.example.numberfindinggame.activity.BanBe.LoiMoiKetBanActivity;
 import com.example.numberfindinggame.activity.BanBe.ThemBanBeActivity;
+import com.example.numberfindinggame.activity.bangxephang.ChonXemXepHangActivity;
 import com.example.numberfindinggame.activity.home.TrangChuActivity;
 import com.example.numberfindinggame.activity.manchoi.ChonKieuChoiActivity;
 import com.example.numberfindinggame.activity.nguoidung.ThongTinNguoiDungActivity;
@@ -120,6 +121,10 @@ public class MenuManager {
             activity.finish();
         } else if (activityType.equals(ActivityType.CHON_KIEU_CHOI)) {
             Intent intent = new Intent(activity, ChonKieuChoiActivity.class);
+            activity.startActivity(intent);
+            activity.finish();
+        } else if (activityType.equals(ActivityType.CHON_XEM_BANG_XEP_HANG)) {
+            Intent intent = new Intent(activity, ChonXemXepHangActivity.class);
             activity.startActivity(intent);
             activity.finish();
         }
