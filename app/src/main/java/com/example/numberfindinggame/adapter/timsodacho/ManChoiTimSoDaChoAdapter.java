@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -24,10 +25,11 @@ import com.example.numberfindinggame.model.MangSong;
 import com.example.numberfindinggame.model.TimSo;
 import com.example.numberfindinggame.repository.KieuChoiRepository;
 import com.example.numberfindinggame.session.SessionManager;
+import com.google.android.material.card.MaterialCardView;
 
 import java.util.List;
 
-public class MapChoiTimSoDaChoAdapter extends RecyclerView.Adapter<MapChoiTimSoDaChoAdapter.ViewHolder> {
+public class ManChoiTimSoDaChoAdapter extends RecyclerView.Adapter<ManChoiTimSoDaChoAdapter.ViewHolder> {
 
     private Context context;
     private List<TimSo> timSoList;
@@ -50,7 +52,7 @@ public class MapChoiTimSoDaChoAdapter extends RecyclerView.Adapter<MapChoiTimSoD
 
     private boolean daKetThuc = false;
 
-    public MapChoiTimSoDaChoAdapter(Context context, List<TimSo> timSoList, Integer manChoi, Integer soCanTim, Class<?> dichDen, Integer sizeManChoi) {
+    public ManChoiTimSoDaChoAdapter(Context context, List<TimSo> timSoList, Integer manChoi, Integer soCanTim, Class<?> dichDen, Integer sizeManChoi) {
         this.context = context;
         this.timSoList = timSoList;
         mangChoi = 5;
@@ -83,6 +85,38 @@ public class MapChoiTimSoDaChoAdapter extends RecyclerView.Adapter<MapChoiTimSoD
         } else {
             holder.tvTimSo.setTextColor(Color.BLACK);
         }
+
+        //Chỉnh chiều rộng cao tùy màn chơi, và kích cỡ chữ
+        int value = 45;
+        if (manChoi > 20 && manChoi <= 50) {
+            value = 55;
+            holder.tvTimSo.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        } else if (manChoi > 50 && manChoi <= 100) {
+            value = 55;
+            holder.tvTimSo.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        } else if (manChoi > 100 && manChoi <= 200) {
+            holder.tvTimSo.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        } else if (manChoi > 200 && manChoi <= 300) {
+            holder.tvTimSo.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            value = 45;
+            holder.cardTimSo.setStrokeWidth(0);
+        } else if (manChoi > 300) {
+            holder.tvTimSo.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+            value = 35;
+            holder.cardTimSo.setStrokeWidth(0);
+        }
+
+        ViewGroup.LayoutParams params = holder.cardTimSo.getLayoutParams();
+        params.width = (int) TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, value,
+                holder.cardTimSo.getResources().getDisplayMetrics()
+        );
+        params.height = (int) TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, value,
+                holder.cardTimSo.getResources().getDisplayMetrics()
+        );
+
+        holder.cardTimSo.setLayoutParams(params);
 
         holder.tvTimSo.setOnClickListener(v -> {
             SoundManager.playButton(context);
@@ -233,9 +267,12 @@ public class MapChoiTimSoDaChoAdapter extends RecyclerView.Adapter<MapChoiTimSoD
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvTimSo;
 
+        MaterialCardView cardTimSo;
+
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvTimSo = itemView.findViewById(R.id.tvTimSo);
+            cardTimSo = itemView.findViewById(R.id.cardTimSo);
         }
     }
 }

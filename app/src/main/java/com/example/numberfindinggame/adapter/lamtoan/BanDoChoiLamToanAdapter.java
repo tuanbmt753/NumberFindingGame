@@ -19,13 +19,13 @@ import com.example.numberfindinggame.model.ManChoi;
 
 import java.util.List;
 
-public class ManChoiLamToanAdapter extends RecyclerView.Adapter<ManChoiLamToanAdapter.ViewHolder> {
+public class BanDoChoiLamToanAdapter extends RecyclerView.Adapter<BanDoChoiLamToanAdapter.ViewHolder> {
 
     private Context context;
     private List<ManChoi> manChoiList;
     private int manHienTai;
 
-    public ManChoiLamToanAdapter(Context context, List<ManChoi> manChoiList, int manHienTai) {
+    public BanDoChoiLamToanAdapter(Context context, List<ManChoi> manChoiList, int manHienTai) {
         this.context = context;
         this.manChoiList = manChoiList;
         this.manHienTai = manHienTai;

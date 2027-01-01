@@ -11,11 +11,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.manchoi.timminmax.ManChoiTimMinMaxActivity;
 import com.example.numberfindinggame.adapter.MangSongAdapter;
-import com.example.numberfindinggame.adapter.timminmax.MapChoiTimMinMaxAdapter;
 import com.example.numberfindinggame.adapter.timsogiongnhau.ManChoiTimSoGiongNhauAdapter;
-import com.example.numberfindinggame.adapter.timsogiongnhau.MapChoiTimSoGiongNhauAdapter;
 import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.constant.LoaiTimSo;
 import com.example.numberfindinggame.helper.DocSoHelper;
@@ -26,13 +23,15 @@ import com.example.numberfindinggame.model.TimSo;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 public class ManMotActivity extends AppCompatActivity {
 
     private RecyclerView recyclerViewTimSo;
-    private MapChoiTimSoGiongNhauAdapter mapChoiTimSoGiongNhauAdapter;
+    private ManChoiTimSoGiongNhauAdapter manChoiTimSoGiongNhauAdapter;
     private List<TimSo> timSoList = new ArrayList<>();
 
 
@@ -103,9 +102,18 @@ public class ManMotActivity extends AppCompatActivity {
         khoiTaoCauHoi();
         taoDanhSachSoNgauNhien(manChoi);
 
-        mapChoiTimSoGiongNhauAdapter = new MapChoiTimSoGiongNhauAdapter(this, timSoList, manChoi, ManMotActivity.class, sizeManChoi);
-        recyclerViewTimSo.setLayoutManager(new GridLayoutManager(this, 4));
-        recyclerViewTimSo.setAdapter(mapChoiTimSoGiongNhauAdapter);
+        manChoiTimSoGiongNhauAdapter = new ManChoiTimSoGiongNhauAdapter(this, timSoList, manChoi, ManMotActivity.class, sizeManChoi);
+        int spanCount = 4;
+        if (manChoi >= 100 && manChoi <= 200) {
+            spanCount = 5;
+        } else if (manChoi > 200 && manChoi <= 300) {
+            spanCount = 6;
+        } else if (manChoi > 300) {
+            spanCount = 8;
+        }
+
+        recyclerViewTimSo.setLayoutManager(new GridLayoutManager(this, spanCount));
+        recyclerViewTimSo.setAdapter(manChoiTimSoGiongNhauAdapter);
 
         rvMang.setLayoutManager(
                 new LinearLayoutManager(this,
@@ -113,7 +121,7 @@ public class ManMotActivity extends AppCompatActivity {
                         false));
 
 
-        int soMangCon = mapChoiTimSoGiongNhauAdapter.getMangChoi();
+        int soMangCon = manChoiTimSoGiongNhauAdapter.getMangChoi();
 
         for (int i = 0; i < 5; i++) {
             mangSongList.add(new MangSong(i < soMangCon));
@@ -122,8 +130,8 @@ public class ManMotActivity extends AppCompatActivity {
         mangSongAdapter = new MangSongAdapter(mangSongList);
         rvMang.setAdapter(mangSongAdapter);
 
-        mapChoiTimSoGiongNhauAdapter.setMangSongList(mangSongList);
-        mapChoiTimSoGiongNhauAdapter.setMangSongAdapter(mangSongAdapter);
+        manChoiTimSoGiongNhauAdapter.setMangSongList(mangSongList);
+        manChoiTimSoGiongNhauAdapter.setMangSongAdapter(mangSongAdapter);
     }
 
     private void taoDanhSachSoNgauNhien(int manChoi) {
@@ -138,7 +146,16 @@ public class ManMotActivity extends AppCompatActivity {
         // Cứ 2 màn chơi tăng thêm 1 cặp
         int soCap = (manChoi + 1) / 2;
 
+        // Số lượng số lẻ
+        int soLe = soCanThem - (soCap * 2);
+
         List<Integer> dsSo = new ArrayList<>();
+
+        // Lưu những số đã sử dụng
+        Set<Integer> soDaDung = new HashSet<>();
+
+        // Giới hạn số ngẫu nhiên tăng theo màn
+        int gioiHanSo = Math.max(100, soCanThem * 3);
 
         // Tạo các cặp số giống nhau
         for (int i = 0; i < soCap; i++) {
@@ -146,23 +163,25 @@ public class ManMotActivity extends AppCompatActivity {
             int so;
 
             do {
-                so = random.nextInt(100) + 1;
-            } while (dsSo.contains(so));
+                so = random.nextInt(gioiHanSo) + 1;
+            } while (soDaDung.contains(so));
+
+            soDaDung.add(so);
 
             dsSo.add(so);
             dsSo.add(so);
         }
 
         // Tạo các số còn lại không trùng nhau
-        int soLe = soCanThem - (soCap * 2);
-
         for (int i = 0; i < soLe; i++) {
 
             int so;
 
             do {
-                so = random.nextInt(100) + 1;
-            } while (dsSo.contains(so));
+                so = random.nextInt(gioiHanSo) + 1;
+            } while (soDaDung.contains(so));
+
+            soDaDung.add(so);
 
             dsSo.add(so);
         }

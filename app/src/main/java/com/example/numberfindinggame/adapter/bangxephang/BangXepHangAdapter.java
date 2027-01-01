@@ -88,7 +88,7 @@ public class BangXepHangAdapter extends RecyclerView.Adapter<BangXepHangAdapter.
         } else {
             holder.linearLayoutBangXepHang.setBackgroundResource(R.drawable.bg_bang_xep_hang);
         }
-        layThongTinNguoiDung(holder.tvTenNguoiDung, holder.imgAvatar);
+        layThongTinNguoiDung(kieuChoi.getMaNguoiDung() ,holder.tvTenNguoiDung, holder.imgAvatar);
 
         holder.linearLayoutBangXepHang.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -126,7 +126,7 @@ public class BangXepHangAdapter extends RecyclerView.Adapter<BangXepHangAdapter.
         }
     }
 
-    private void layThongTinNguoiDung(TextView tvTenNguoiDung, ShapeableImageView imgAvatar) {
+    private void layThongTinNguoiDung(String maNguoiDung ,TextView tvTenNguoiDung, ShapeableImageView imgAvatar) {
         if (!NetworkHelper.isConnected(context)) {
 
             MessageHelper.error(

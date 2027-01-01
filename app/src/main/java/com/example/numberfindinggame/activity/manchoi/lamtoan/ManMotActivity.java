@@ -11,14 +11,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.home.TrangChuActivity;
-import com.example.numberfindinggame.adapter.lamtoan.MapChoiLamToanAdapter;
+import com.example.numberfindinggame.adapter.lamtoan.ManChoiLamToanAdapter;
 import com.example.numberfindinggame.adapter.MangSongAdapter;
 import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.helper.DocSoHelper;
 import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.helper.LamToanHelper;
-import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.manager.MenuManChoiManager;
 import com.example.numberfindinggame.model.LamToan;
 import com.example.numberfindinggame.model.MangSong;
@@ -29,7 +27,7 @@ import java.util.List;
 public class ManMotActivity extends AppCompatActivity {
 
     private RecyclerView recyclerViewLamToan;
-    private MapChoiLamToanAdapter mapChoiLamToanAdapter;
+    private ManChoiLamToanAdapter manChoiLamToanAdapter;
     private List<LamToan> lamToanList = new ArrayList<>();
 
 
@@ -90,9 +88,9 @@ public class ManMotActivity extends AppCompatActivity {
     private void khoiTao() {
         khoiTaoManChoi();
 
-        mapChoiLamToanAdapter = new MapChoiLamToanAdapter(this, lamToanList, manChoi, ManMotActivity.class, sizeManChoi);
+        manChoiLamToanAdapter = new ManChoiLamToanAdapter(this, lamToanList, manChoi, ManMotActivity.class, sizeManChoi);
         recyclerViewLamToan.setLayoutManager(new GridLayoutManager(this, 1));
-        recyclerViewLamToan.setAdapter(mapChoiLamToanAdapter);
+        recyclerViewLamToan.setAdapter(manChoiLamToanAdapter);
 
         rvMang.setLayoutManager(
                 new LinearLayoutManager(this,
@@ -100,7 +98,7 @@ public class ManMotActivity extends AppCompatActivity {
                         false));
 
 
-        int soMangCon = mapChoiLamToanAdapter.getMangChoi();
+        int soMangCon = manChoiLamToanAdapter.getMangChoi();
 
         for (int i = 0; i < 5; i++) {
             mangSongList.add(new MangSong(i < soMangCon));
@@ -109,8 +107,8 @@ public class ManMotActivity extends AppCompatActivity {
         mangSongAdapter = new MangSongAdapter(mangSongList);
         rvMang.setAdapter(mangSongAdapter);
 
-        mapChoiLamToanAdapter.setMangSongList(mangSongList);
-        mapChoiLamToanAdapter.setMangSongAdapter(mangSongAdapter);
+        manChoiLamToanAdapter.setMangSongList(mangSongList);
+        manChoiLamToanAdapter.setMangSongAdapter(mangSongAdapter);
     }
 
     private void setControl() {

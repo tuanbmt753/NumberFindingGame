@@ -19,13 +19,13 @@ import com.example.numberfindinggame.model.ManChoi;
 
 import java.util.List;
 
-public class ManChoiTimMinMaxAdapter extends RecyclerView.Adapter<ManChoiTimMinMaxAdapter.ViewHolder> {
+public class BanDoChoiTimMinMaxAdapter extends RecyclerView.Adapter<BanDoChoiTimMinMaxAdapter.ViewHolder> {
 
     private Context context;
     private List<ManChoi> manChoiList;
     private int manHienTai;
 
-    public ManChoiTimMinMaxAdapter(Context context, List<ManChoi> manChoiList, int manHienTai) {
+    public BanDoChoiTimMinMaxAdapter(Context context, List<ManChoi> manChoiList, int manHienTai) {
         this.context = context;
         this.manChoiList = manChoiList;
         this.manHienTai = manHienTai;

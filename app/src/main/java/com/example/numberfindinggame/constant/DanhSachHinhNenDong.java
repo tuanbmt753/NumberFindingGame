@@ -299,6 +299,51 @@ public class DanhSachHinhNenDong {
                 "Scene transition AI",
                 linkBg12
         ));
+
+
+        // =========================
+        // BG 13
+        // =========================
+        ArrayList<LinkHinhNenDong> linkBg13 = new ArrayList<>();
+
+        linkBg13.add(new LinkHinhNenDong(
+                LinkType.DRIVE,
+                "https://drive.google.com/file/d/1doOtac_dSeaErh9FP4Y7usA9BPhGiZwv/view?usp=drive_link"
+        ));
+
+        linkBg13.add(new LinkHinhNenDong(
+                LinkType.MEGA,
+                "https://mega.nz/file/I05jELRS#1-YkunmKWeTVJuLQ56JZcHqBAPLLJ34MgXbzohvNnvY"
+        ));
+
+
+        dsBackgroundItem.add(new BackgroundItem(
+                R.raw.bg_13,
+                "Whispers in blue silence",
+                linkBg13
+        ));
+
+        // =========================
+        // BG 14
+        // =========================
+        ArrayList<LinkHinhNenDong> linkBg14 = new ArrayList<>();
+
+        linkBg14.add(new LinkHinhNenDong(
+                LinkType.DRIVE,
+                "https://drive.google.com/file/d/12pBYNjWvBe0X82kBkUpl560LVsSYY9E9/view?usp=drive_link"
+        ));
+
+        linkBg14.add(new LinkHinhNenDong(
+                LinkType.MEGA,
+                "https://mega.nz/file/UtZRSRAK#ApB35o0llQh5dioWgZ27nsZjmxZ3n5mmbm7UjQk6s14"
+        ));
+
+
+        dsBackgroundItem.add(new BackgroundItem(
+                R.raw.bg_14,
+                "Winter morning with miku mercedes amg gt moewalls com",
+                linkBg14
+        ));
     }
 
 

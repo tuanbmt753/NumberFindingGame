@@ -11,9 +11,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.manchoi.lamtoan.ManChoiLamToanActivity;
 import com.example.numberfindinggame.adapter.MangSongAdapter;
-import com.example.numberfindinggame.adapter.timminmax.MapChoiTimMinMaxAdapter;
+import com.example.numberfindinggame.adapter.timminmax.ManChoiTimMinMaxAdapter;
 import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.constant.LoaiTimSo;
 import com.example.numberfindinggame.helper.DocSoHelper;
@@ -30,7 +29,7 @@ import java.util.Random;
 public class ManMotActivity extends AppCompatActivity {
 
     private RecyclerView recyclerViewTimSo;
-    private MapChoiTimMinMaxAdapter mapChoiTimMinMaxAdapter;
+    private ManChoiTimMinMaxAdapter manChoiTimMinMaxAdapter;
     private List<TimSo> timSoList = new ArrayList<>();
 
 
@@ -137,17 +136,26 @@ public class ManMotActivity extends AppCompatActivity {
             timSoList.add(new TimSo(dsSo.get(i)));
         }
 
-        mapChoiTimMinMaxAdapter = new MapChoiTimMinMaxAdapter(this, timSoList, manChoi, soCanTim, ManMotActivity.class, loaiTimSo, sizeManChoi);
-        recyclerViewTimSo.setLayoutManager(new GridLayoutManager(this, 4));
-        recyclerViewTimSo.setAdapter(mapChoiTimMinMaxAdapter);
+        manChoiTimMinMaxAdapter = new ManChoiTimMinMaxAdapter(this, timSoList, manChoi, soCanTim, ManMotActivity.class, loaiTimSo, sizeManChoi);
 
+        int spanCount = 4;
+        if (manChoi >= 100 && manChoi <= 200) {
+            spanCount = 5;
+        } else if (manChoi > 200 && manChoi <= 300) {
+            spanCount = 6;
+        } else if (manChoi > 300) {
+            spanCount = 8;
+        }
+
+        recyclerViewTimSo.setLayoutManager(new GridLayoutManager(this, spanCount));
+        recyclerViewTimSo.setAdapter(manChoiTimMinMaxAdapter);
         rvMang.setLayoutManager(
                 new LinearLayoutManager(this,
                         LinearLayoutManager.HORIZONTAL,
                         false));
 
 
-        int soMangCon = mapChoiTimMinMaxAdapter.getMangChoi();
+        int soMangCon = manChoiTimMinMaxAdapter.getMangChoi();
 
         for (int i = 0; i < 5; i++) {
             mangSongList.add(new MangSong(i < soMangCon));
@@ -156,8 +164,8 @@ public class ManMotActivity extends AppCompatActivity {
         mangSongAdapter = new MangSongAdapter(mangSongList);
         rvMang.setAdapter(mangSongAdapter);
 
-        mapChoiTimMinMaxAdapter.setMangSongList(mangSongList);
-        mapChoiTimMinMaxAdapter.setMangSongAdapter(mangSongAdapter);
+        manChoiTimMinMaxAdapter.setMangSongList(mangSongList);
+        manChoiTimMinMaxAdapter.setMangSongAdapter(mangSongAdapter);
     }
 
     private void setControl() {

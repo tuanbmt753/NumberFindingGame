@@ -11,12 +11,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.manchoi.timminmax.ManChoiTimMinMaxActivity;
 import com.example.numberfindinggame.adapter.MangSongAdapter;
-import com.example.numberfindinggame.adapter.timminmax.MapChoiTimMinMaxAdapter;
-import com.example.numberfindinggame.adapter.timsodacho.MapChoiTimSoDaChoAdapter;
+import com.example.numberfindinggame.adapter.timsodacho.ManChoiTimSoDaChoAdapter;
 import com.example.numberfindinggame.constant.IntentKey;
-import com.example.numberfindinggame.constant.LoaiTimSo;
 import com.example.numberfindinggame.helper.DocSoHelper;
 import com.example.numberfindinggame.helper.HieuUngHelper;
 import com.example.numberfindinggame.manager.MenuManChoiManager;
@@ -31,7 +28,7 @@ import java.util.Random;
 public class ManMotActivity extends AppCompatActivity {
 
     private RecyclerView recyclerViewTimSo;
-    private MapChoiTimSoDaChoAdapter mapChoiTimSoDaChoAdapter;
+    private ManChoiTimSoDaChoAdapter manChoiTimSoDaChoAdapter;
     private List<TimSo> timSoList = new ArrayList<>();
 
 
@@ -143,9 +140,18 @@ public class ManMotActivity extends AppCompatActivity {
         khoiTaoCauHoi();
 
 
-        mapChoiTimSoDaChoAdapter = new MapChoiTimSoDaChoAdapter(this, timSoList, manChoi, soCanTim, ManMotActivity.class, sizeManChoi);
-        recyclerViewTimSo.setLayoutManager(new GridLayoutManager(this, 4));
-        recyclerViewTimSo.setAdapter(mapChoiTimSoDaChoAdapter);
+        manChoiTimSoDaChoAdapter = new ManChoiTimSoDaChoAdapter(this, timSoList, manChoi, soCanTim, ManMotActivity.class, sizeManChoi);
+        int spanCount = 4;
+        if (manChoi >= 100 && manChoi <= 200) {
+            spanCount = 5;
+        } else if (manChoi > 200 && manChoi <= 300) {
+            spanCount = 6;
+        } else if (manChoi > 300) {
+            spanCount = 8;
+        }
+
+        recyclerViewTimSo.setLayoutManager(new GridLayoutManager(this, spanCount));
+        recyclerViewTimSo.setAdapter(manChoiTimSoDaChoAdapter);
 
         rvMang.setLayoutManager(
                 new LinearLayoutManager(this,
@@ -153,7 +159,7 @@ public class ManMotActivity extends AppCompatActivity {
                         false));
 
 
-        int soMangCon = mapChoiTimSoDaChoAdapter.getMangChoi();
+        int soMangCon = manChoiTimSoDaChoAdapter.getMangChoi();
 
         for (int i = 0; i < 5; i++) {
             mangSongList.add(new MangSong(i < soMangCon));
@@ -162,8 +168,8 @@ public class ManMotActivity extends AppCompatActivity {
         mangSongAdapter = new MangSongAdapter(mangSongList);
         rvMang.setAdapter(mangSongAdapter);
 
-        mapChoiTimSoDaChoAdapter.setMangSongList(mangSongList);
-        mapChoiTimSoDaChoAdapter.setMangSongAdapter(mangSongAdapter);
+        manChoiTimSoDaChoAdapter.setMangSongList(mangSongList);
+        manChoiTimSoDaChoAdapter.setMangSongAdapter(mangSongAdapter);
     }
 
     private void setControl() {

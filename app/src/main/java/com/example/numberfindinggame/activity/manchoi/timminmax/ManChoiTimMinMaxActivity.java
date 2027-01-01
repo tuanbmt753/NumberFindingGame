@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.adapter.timminmax.ManChoiTimMinMaxAdapter;
+import com.example.numberfindinggame.adapter.timminmax.BanDoChoiTimMinMaxAdapter;
 import com.example.numberfindinggame.constant.ActivityType;
 import com.example.numberfindinggame.helper.GlitchView;
 import com.example.numberfindinggame.helper.HieuUngGlitchLayout;
@@ -38,7 +38,7 @@ import java.util.List;
 public class ManChoiTimMinMaxActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
-    private ManChoiTimMinMaxAdapter adapter;
+    private BanDoChoiTimMinMaxAdapter adapter;
     private List<ManChoi> manChoiList;
 
 
@@ -96,7 +96,7 @@ public class ManChoiTimMinMaxActivity extends AppCompatActivity {
 
     private void khoiTao() {
         manChoiList = taoDuLieuMau(400);
-        adapter = new ManChoiTimMinMaxAdapter(this, manChoiList, manChoiHienTai);
+        adapter = new BanDoChoiTimMinMaxAdapter(this, manChoiList, manChoiHienTai);
         recyclerView.setLayoutManager(new GridLayoutManager(this, 4));
         recyclerView.setAdapter(adapter);
         // Scroll đến màn 10 (index = 9)

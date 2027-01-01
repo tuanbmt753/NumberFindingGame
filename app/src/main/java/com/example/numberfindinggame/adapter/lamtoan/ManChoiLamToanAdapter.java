@@ -28,7 +28,7 @@ import com.google.android.material.card.MaterialCardView;
 
 import java.util.List;
 
-public class MapChoiLamToanAdapter extends RecyclerView.Adapter<MapChoiLamToanAdapter.ViewHolder> {
+public class ManChoiLamToanAdapter extends RecyclerView.Adapter<ManChoiLamToanAdapter.ViewHolder> {
 
     private Context context;
     private List<LamToan> lamToanList;
@@ -48,7 +48,7 @@ public class MapChoiLamToanAdapter extends RecyclerView.Adapter<MapChoiLamToanAd
     private Integer sizeManChoi = -1;
 
 
-    public MapChoiLamToanAdapter(Context context, List<LamToan> lamToanList, Integer manChoi, Class<?> dichDen, Integer sizeManChoi) {
+    public ManChoiLamToanAdapter(Context context, List<LamToan> lamToanList, Integer manChoi, Class<?> dichDen, Integer sizeManChoi) {
         this.context = context;
         this.lamToanList = lamToanList;
         mangChoi = 5;

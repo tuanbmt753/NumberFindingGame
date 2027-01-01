@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,12 +14,10 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.numberfindinggame.R;
-import com.example.numberfindinggame.activity.manchoi.timminmax.ManChoiTimMinMaxActivity;
 import com.example.numberfindinggame.activity.manchoi.timsogiongnhau.ManChoiTimSoGiongNhauActivity;
 import com.example.numberfindinggame.adapter.MangSongAdapter;
 import com.example.numberfindinggame.constant.IntentKey;
 import com.example.numberfindinggame.constant.LoaiKieuChoi;
-import com.example.numberfindinggame.constant.LoaiTimSo;
 import com.example.numberfindinggame.dialog.ConfirmDialogManChoi;
 import com.example.numberfindinggame.helper.MessageHelper;
 import com.example.numberfindinggame.manager.SoundManager;
@@ -26,10 +25,11 @@ import com.example.numberfindinggame.model.MangSong;
 import com.example.numberfindinggame.model.TimSo;
 import com.example.numberfindinggame.repository.KieuChoiRepository;
 import com.example.numberfindinggame.session.SessionManager;
+import com.google.android.material.card.MaterialCardView;
 
 import java.util.List;
 
-public class MapChoiTimSoGiongNhauAdapter extends RecyclerView.Adapter<MapChoiTimSoGiongNhauAdapter.ViewHolder> {
+public class ManChoiTimSoGiongNhauAdapter extends RecyclerView.Adapter<ManChoiTimSoGiongNhauAdapter.ViewHolder> {
 
     private Context context;
     private List<TimSo> timSoList;
@@ -48,7 +48,7 @@ public class MapChoiTimSoGiongNhauAdapter extends RecyclerView.Adapter<MapChoiTi
     private Integer sizeManChoi = -1;
     private boolean daKetThuc = false;
 
-    public MapChoiTimSoGiongNhauAdapter(Context context, List<TimSo> timSoList, Integer manChoi, Class<?> dichDen, Integer sizeManChoi) {
+    public ManChoiTimSoGiongNhauAdapter(Context context, List<TimSo> timSoList, Integer manChoi, Class<?> dichDen, Integer sizeManChoi) {
         this.context = context;
         this.timSoList = timSoList;
         mangChoi = 5;
@@ -80,6 +80,38 @@ public class MapChoiTimSoGiongNhauAdapter extends RecyclerView.Adapter<MapChoiTi
         } else {
             holder.tvTimSo.setTextColor(Color.BLACK);
         }
+
+        //Chỉnh chiều rộng cao tùy màn chơi, và kích cỡ chữ
+        int value = 45;
+        if (manChoi > 20 && manChoi <= 50) {
+            value = 55;
+            holder.tvTimSo.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        } else if (manChoi > 50 && manChoi <= 100) {
+            value = 55;
+            holder.tvTimSo.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        } else if (manChoi > 100 && manChoi <= 200) {
+            holder.tvTimSo.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        } else if (manChoi > 200 && manChoi <= 300) {
+            holder.tvTimSo.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            value = 45;
+            holder.cardTimSo.setStrokeWidth(0);
+        } else if (manChoi > 300) {
+            holder.tvTimSo.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+            value = 35;
+            holder.cardTimSo.setStrokeWidth(0);
+        }
+
+        ViewGroup.LayoutParams params = holder.cardTimSo.getLayoutParams();
+        params.width = (int) TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, value,
+                holder.cardTimSo.getResources().getDisplayMetrics()
+        );
+        params.height = (int) TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, value,
+                holder.cardTimSo.getResources().getDisplayMetrics()
+        );
+
+        holder.cardTimSo.setLayoutParams(params);
 
         holder.tvTimSo.setOnClickListener(v -> {
             SoundManager.playButton(context);
@@ -289,10 +321,12 @@ public class MapChoiTimSoGiongNhauAdapter extends RecyclerView.Adapter<MapChoiTi
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvTimSo;
+        MaterialCardView cardTimSo;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvTimSo = itemView.findViewById(R.id.tvTimSo);
+            cardTimSo = itemView.findViewById(R.id.cardTimSo);
         }
     }
 }
