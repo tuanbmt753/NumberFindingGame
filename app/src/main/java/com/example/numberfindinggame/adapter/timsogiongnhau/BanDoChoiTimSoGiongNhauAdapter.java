@@ -1,0 +1,113 @@
+package com.example.numberfindinggame.adapter.timsogiongnhau;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.numberfindinggame.R;
+import com.example.numberfindinggame.activity.manchoi.timsogiongnhau.ManMotActivity;
+import com.example.numberfindinggame.constant.IntentKey;
+import com.example.numberfindinggame.manager.SoundManager;
+import com.example.numberfindinggame.model.ManChoi;
+
+import java.util.List;
+
+public class ManChoiTimSoGiongNhauAdapter extends RecyclerView.Adapter<ManChoiTimSoGiongNhauAdapter.ViewHolder> {
+
+    private Context context;
+    private List<ManChoi> manChoiList;
+    private int manHienTai;
+
+    public ManChoiTimSoGiongNhauAdapter(Context context, List<ManChoi> manChoiList, int manHienTai) {
+        this.context = context;
+        this.manChoiList = manChoiList;
+        this.manHienTai = manHienTai;
+    }
+
+    @NonNull
+    @Override
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(context).inflate(R.layout.item_man_choi, parent, false);
+        return new ViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        ManChoi manChoi = manChoiList.get(position);
+        holder.tvManChoi.setText(String.valueOf(manChoi.getManChoi()));
+
+        if (manChoi.getManChoi() == manHienTai) {
+            holder.tvManChoi.setBackgroundColor(
+                    context.getResources().getColor(R.color.man_hien_tai)
+            );
+            holder.tvManChoi.setTextColor(context.getResources().getColor(R.color.man_text));
+        } else if (manChoi.getManChoi() < manHienTai) {
+            holder.tvManChoi.setBackgroundColor(
+                    context.getResources().getColor(R.color.man_da_vuot)
+            );
+            holder.tvManChoi.setTextColor(context.getResources().getColor(R.color.man_text));
+        } else {
+            holder.tvManChoi.setBackgroundColor(
+                    context.getResources().getColor(R.color.man_chua_choi)
+            );
+            holder.tvManChoi.setTextColor(context.getResources().getColor(R.color.man_text));
+        }
+        holder.tvManChoi.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                chonManChoi(holder, position);
+            }
+        });
+
+        if (manChoi.getManChoi() <= manHienTai + 1) {
+            holder.tvManChoi.setEnabled(true);
+            holder.tvManChoi.setTextColor(context.getResources().getColor(R.color.black));
+        } else {
+
+            //Vẫn cho xem nhưng không mở khóa được
+            holder.tvManChoi.setEnabled(false);
+            holder.tvManChoi.setTextColor(context.getResources().getColor(android.R.color.black));
+            //holder.tvManChoi.setBackgroundColor(context.getResources().getColor(android.R.color.transparent));
+        }
+
+    }
+
+    private void chonManChoi(ViewHolder holder, Integer position) {
+        chuyenManHinh(ManMotActivity.class, position);
+    }
+
+    private void chuyenManHinh(Class<?> dichDen, Integer position) {
+        Intent intent = new Intent(context, dichDen);
+        SoundManager.playButton(context);
+
+        intent.putExtra(IntentKey.MAN_CHOI, position + 1);
+        intent.putExtra(IntentKey.SIZE_MAN_CHOI, getItemCount());
+
+
+        context.startActivity(intent);
+        ((Activity) context).finish();
+    }
+
+
+    @Override
+    public int getItemCount() {
+        return manChoiList.size();
+    }
+
+    public static class ViewHolder extends RecyclerView.ViewHolder {
+        TextView tvManChoi;
+
+        public ViewHolder(@NonNull View itemView) {
+            super(itemView);
+            tvManChoi = itemView.findViewById(R.id.tvManChoi);
+        }
+    }
+}
+
